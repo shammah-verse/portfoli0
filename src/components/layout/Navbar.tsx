@@ -1,0 +1,206 @@
+import { useState } from 'react'
+import { Link, animateScroll as scroll, scroller } from 'react-scroll'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Instagram, Linkedin, Menu, Moon, Sun, MessageCircle, X } from 'lucide-react'
+import { navigationItems } from '../../data/navigation'
+import { Button } from '../ui/Button'
+import { useScrollDetection } from '../../hooks/useScrollDetection'
+import { cn } from '../../lib/utils'
+import { useTheme } from '../../hooks/useTheme'
+import { personalInfo } from '../../data/personalInfo'
+
+export const Navbar = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const { theme, toggleTheme } = useTheme()
+  const isScrolled = useScrollDetection()
+
+  const toggleMenu = () => setIsMenuOpen((open) => !open)
+
+  const handleNavClick = () => {
+    setIsMenuOpen(false)
+  }
+
+  return (
+    <header
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 border-b border-transparent transition duration-500 ease-out',
+        'bg-white/10 backdrop-blur-md dark:bg-slate-950/30',
+        theme === 'dark' ? 'text-white' : 'text-primary',
+        isScrolled && 'border-white/10 backdrop-blur-xl dark:border-white/5',
+      )}
+    >
+      <div className="container-default flex items-center justify-between py-3 sm:py-4">
+        <button
+          type="button"
+          onClick={() => scroll.scrollToTop()}
+          className="text-lg font-heading font-semibold tracking-wide"
+        >
+          Premium
+          <span className="text-accent">Studio</span>
+        </button>
+        <nav className="hidden items-center gap-10 lg:flex">
+          {navigationItems.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              spy
+              smooth
+              offset={-80}
+              duration={600}
+              className="cursor-pointer text-sm font-medium uppercase tracking-[0.2em] text-inherit transition hover:text-accent"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="hidden items-center gap-4 lg:flex">
+          <div className="flex items-center gap-3 text-sm">
+            <a
+              href={personalInfo.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              className="transition hover:text-accent"
+              aria-label="WhatsApp"
+            >
+              <MessageCircle size={20} />
+            </a>
+            <a
+              href={personalInfo.instagram}
+              target="_blank"
+              rel="noreferrer"
+              className="transition hover:text-accent"
+              aria-label="Instagram"
+            >
+              <Instagram size={20} />
+            </a>
+            <a
+              href={personalInfo.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="transition hover:text-accent"
+              aria-label="LinkedIn"
+            >
+              <Linkedin size={20} />
+            </a>
+          </div>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-current/20 transition hover:border-accent hover:text-accent"
+          >
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <Button
+            variant="primary"
+            onClick={() =>
+              scroller.scrollTo('contact', {
+                smooth: true,
+                offset: -80,
+                duration: 600,
+              })
+            }
+          >
+            Start a Project
+          </Button>
+        </div>
+        <button
+          type="button"
+          onClick={toggleMenu}
+          className={cn(
+            'inline-flex items-center justify-center rounded-full border border-current/20 p-2 transition lg:hidden',
+            'hover:border-accent hover:text-accent',
+          )}
+        >
+          <span className="sr-only">Toggle navigation</span>
+          {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </div>
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.35 }}
+            className="lg:hidden bg-white/80 text-primary backdrop-blur-xl dark:bg-slate-900/80 dark:text-white"
+          >
+            <div className="container-default flex flex-col gap-6 py-6">
+              {navigationItems.map((item, index) => (
+                <motion.div
+                  key={item.to}
+                  initial={{ x: -20, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: 0.05 * index }}
+                >
+                  <Link
+                    to={item.to}
+                    spy
+                    smooth
+                    offset={-70}
+                    duration={600}
+                    className="block cursor-pointer text-lg font-medium tracking-wide"
+                    onClick={handleNavClick}
+                  >
+                    {item.label}
+                  </Link>
+                </motion.div>
+              ))}
+              <Button
+                variant="primary"
+                onClick={() => {
+                  scroller.scrollTo('contact', {
+                    smooth: true,
+                    offset: -70,
+                    duration: 600,
+                  })
+                  handleNavClick()
+                }}
+              >
+                Start a Project
+              </Button>
+              <div className="flex flex-wrap items-center gap-4 pt-4">
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  aria-label="Toggle theme"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-current/20 transition hover:border-accent hover:text-accent"
+                >
+                  {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+                </button>
+                <a
+                  href={personalInfo.whatsapp}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full border border-current/20 p-2 transition hover:border-accent hover:text-accent"
+                  aria-label="WhatsApp"
+                >
+                  <MessageCircle size={20} />
+                </a>
+                <a
+                  href={personalInfo.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full border border-current/20 p-2 transition hover:border-accent hover:text-accent"
+                  aria-label="Instagram"
+                >
+                  <Instagram size={20} />
+                </a>
+                <a
+                  href={personalInfo.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full border border-current/20 p-2 transition hover:border-accent hover:text-accent"
+                  aria-label="LinkedIn"
+                >
+                  <Linkedin size={20} />
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  )
+}
+
