@@ -1,11 +1,24 @@
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef } from 'react'
 import { projects } from '../../data/projects'
 import { ProjectCard } from '../ui/ProjectCard'
+import { HeroAnimation } from '../ui/HeroAnimation'
 
 export const PortfolioSection = () => {
+  const sectionRef = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  })
+  const projectsY = useTransform(scrollYProgress, [0, 1], [0, -60])
+
   return (
-    <section id="portfolio" className="section-padding bg-background dark:bg-slate-950">
-      <div className="container-default space-y-12">
+    <section ref={sectionRef} id="portfolio" className="section-padding bg-background dark:bg-slate-950 relative overflow-hidden w-full">
+      {/* SVG Animation with Parallax */}
+      <div className="absolute inset-0 z-0">
+        <HeroAnimation containerRef={sectionRef} />
+      </div>
+      <div className="container-default space-y-12 relative z-10">
         <div className="max-w-2xl">
           <span className="text-sm font-semibold uppercase tracking-[0.4em] text-secondary dark:text-white/60">
             Portfolio
@@ -19,6 +32,7 @@ export const PortfolioSection = () => {
           </p>
         </div>
         <motion.div
+          style={{ y: projectsY }}
           className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 sm:gap-7 lg:gap-8"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

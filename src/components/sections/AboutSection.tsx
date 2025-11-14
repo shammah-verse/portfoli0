@@ -6,7 +6,7 @@ const imageUrl =
 
 export const AboutSection = () => {
   return (
-    <section id="about" className="section-padding bg-lightBg dark:bg-slate-950">
+    <section id="about" className="section-padding bg-lightBg dark:bg-slate-950 w-full overflow-x-hidden">
       <div className="container-default grid gap-16 md:grid-cols-[1.15fr_1fr] md:items-center">
         <motion.div
           initial={{ opacity: 0, x: -40 }}

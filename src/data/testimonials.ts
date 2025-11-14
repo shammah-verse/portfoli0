@@ -4,6 +4,7 @@ export interface Testimonial {
   name: string
   role: string
   company: string
+  image?: string
 }
 
 export const testimonials: Testimonial[] = [
@@ -14,6 +15,7 @@ export const testimonials: Testimonial[] = [
     name: 'Amelia Hart',
     role: 'Chief Marketing Officer',
     company: 'Aurora Labs',
+    image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face',
   },
   {
     id: 'veridian',
@@ -22,6 +24,7 @@ export const testimonials: Testimonial[] = [
     name: 'Luca Moretti',
     role: 'Head of Product',
     company: 'Veridian Systems',
+    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
   },
   {
     id: 'stellar',
@@ -30,6 +33,7 @@ export const testimonials: Testimonial[] = [
     name: 'Priya Desai',
     role: 'Founder',
     company: 'Stellar Creative',
+    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
   },
   {
     id: 'northwave',
@@ -38,6 +42,7 @@ export const testimonials: Testimonial[] = [
     name: 'Marcus Nguyen',
     role: 'Digital Director',
     company: 'Northwave Ventures',
+    image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
   },
 ]
 

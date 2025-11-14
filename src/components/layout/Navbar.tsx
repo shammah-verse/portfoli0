@@ -24,21 +24,22 @@ export const Navbar = () => {
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 border-b border-transparent transition duration-500 ease-out',
-        'bg-white/10 backdrop-blur-md dark:bg-slate-950/30',
+        'bg-white/80 backdrop-blur-md dark:bg-slate-950/80',
         theme === 'dark' ? 'text-white' : 'text-primary',
-        isScrolled && 'border-white/10 backdrop-blur-xl dark:border-white/5',
+        isScrolled && 'border-white/10 backdrop-blur-xl dark:border-white/5 shadow-sm',
+        'w-full overflow-x-hidden',
       )}
     >
-      <div className="container-default flex items-center justify-between py-3 sm:py-4">
+      <div className="container-default flex items-center justify-between py-3 sm:py-4 w-full max-w-full">
         <button
           type="button"
           onClick={() => scroll.scrollToTop()}
           className="text-lg font-heading font-semibold tracking-wide"
         >
           Premium
-          <span className="text-accent">Studio</span>
+          <span className="text-[#0F9E99]">Studio</span>
         </button>
-        <nav className="hidden items-center gap-10 lg:flex">
+        <nav className="hidden items-center gap-6 xl:gap-10 lg:flex">
           {navigationItems.map((item) => (
             <Link
               key={item.to}
@@ -47,7 +48,7 @@ export const Navbar = () => {
               smooth
               offset={-80}
               duration={600}
-              className="cursor-pointer text-sm font-medium uppercase tracking-[0.2em] text-inherit transition hover:text-accent"
+              className="cursor-pointer text-sm font-medium uppercase tracking-[0.2em] text-inherit transition hover:text-[#0F9E99]"
             >
               {item.label}
             </Link>
@@ -59,7 +60,7 @@ export const Navbar = () => {
               href={personalInfo.whatsapp}
               target="_blank"
               rel="noreferrer"
-              className="transition hover:text-accent"
+              className="transition hover:text-[#0F9E99]"
               aria-label="WhatsApp"
             >
               <MessageCircle size={20} />
@@ -68,7 +69,7 @@ export const Navbar = () => {
               href={personalInfo.instagram}
               target="_blank"
               rel="noreferrer"
-              className="transition hover:text-accent"
+              className="transition hover:text-[#0F9E99]"
               aria-label="Instagram"
             >
               <Instagram size={20} />
@@ -77,7 +78,7 @@ export const Navbar = () => {
               href={personalInfo.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="transition hover:text-accent"
+              className="transition hover:text-[#0F9E99]"
               aria-label="LinkedIn"
             >
               <Linkedin size={20} />
@@ -87,7 +88,7 @@ export const Navbar = () => {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-current/20 transition hover:border-accent hover:text-accent"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-current/20 transition hover:border-[#0F9E99] hover:text-[#0F9E99]"
           >
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
@@ -109,7 +110,7 @@ export const Navbar = () => {
           onClick={toggleMenu}
           className={cn(
             'inline-flex items-center justify-center rounded-full border border-current/20 p-2 transition lg:hidden',
-            'hover:border-accent hover:text-accent',
+            'hover:border-[#0F9E99] hover:text-[#0F9E99]',
           )}
         >
           <span className="sr-only">Toggle navigation</span>
@@ -123,9 +124,9 @@ export const Navbar = () => {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="lg:hidden bg-white/80 text-primary backdrop-blur-xl dark:bg-slate-900/80 dark:text-white"
+            className="lg:hidden bg-white/95 text-primary backdrop-blur-xl dark:bg-slate-950/95 dark:text-white border-t border-slate-200/50 dark:border-white/10"
           >
-            <div className="container-default flex flex-col gap-6 py-6">
+            <div className="container-default flex flex-col gap-6 py-6 px-4 sm:px-6">
               {navigationItems.map((item, index) => (
                 <motion.div
                   key={item.to}
@@ -164,7 +165,7 @@ export const Navbar = () => {
                   type="button"
                   onClick={toggleTheme}
                   aria-label="Toggle theme"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-current/20 transition hover:border-accent hover:text-accent"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-current/20 transition hover:border-[#0F9E99] hover:text-[#0F9E99]"
                 >
                   {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
                 </button>
@@ -172,7 +173,7 @@ export const Navbar = () => {
                   href={personalInfo.whatsapp}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full border border-current/20 p-2 transition hover:border-accent hover:text-accent"
+                  className="rounded-full border border-current/20 p-2 transition hover:border-[#0F9E99] hover:text-[#0F9E99]"
                   aria-label="WhatsApp"
                 >
                   <MessageCircle size={20} />
@@ -181,7 +182,7 @@ export const Navbar = () => {
                   href={personalInfo.instagram}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full border border-current/20 p-2 transition hover:border-accent hover:text-accent"
+                  className="rounded-full border border-current/20 p-2 transition hover:border-[#0F9E99] hover:text-[#0F9E99]"
                   aria-label="Instagram"
                 >
                   <Instagram size={20} />
@@ -190,7 +191,7 @@ export const Navbar = () => {
                   href={personalInfo.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full border border-current/20 p-2 transition hover:border-accent hover:text-accent"
+                  className="rounded-full border border-current/20 p-2 transition hover:border-[#0F9E99] hover:text-[#0F9E99]"
                   aria-label="LinkedIn"
                 >
                   <Linkedin size={20} />

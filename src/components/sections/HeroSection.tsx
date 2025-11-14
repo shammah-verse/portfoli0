@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useEffect, useState, useRef } from 'react'
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { Link } from 'react-scroll'
 import { ArrowUpRight, Sparkles, Star, Wand2, Orbit } from 'lucide-react'
 import { personalInfo } from '../../data/personalInfo'
 import { cn } from '../../lib/utils'
 import { Button } from '../ui/Button'
+import { HeroAnimation } from '../ui/HeroAnimation'
 
 const animatedWords = ['Engagement', 'Excellence', 'Success', 'Growth', 'Conversion', 'Innovation']
 
@@ -18,6 +19,12 @@ const doodles = [
 
 export const HeroSection = () => {
   const [wordIndex, setWordIndex] = useState(0)
+  const sectionRef = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  })
+  const videoY = useTransform(scrollYProgress, [0, 1], [0, 150])
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -28,10 +35,31 @@ export const HeroSection = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="home"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-hero-gradient text-primary dark:bg-hero-gradient-dark dark:text-white"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden text-primary dark:text-white w-full"
     >
-      <div className="absolute inset-0 opacity-70 mix-blend-multiply dark:opacity-80">
+      {/* Video Background with Parallax */}
+      <motion.div
+        style={{ y: videoY }}
+        className="absolute inset-0 z-0 overflow-hidden"
+      >
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 h-[120%] w-full object-cover"
+          style={{ minHeight: '100vh' }}
+        >
+          <source
+            src="https://videos.pexels.com/video-files/3045163/3045163-hd_1920_1080_30fps.mp4"
+            type="video/mp4"
+          />
+        </video>
+        <div className="absolute inset-0 bg-hero-gradient dark:bg-hero-gradient-dark mix-blend-overlay opacity-60" />
+      </motion.div>
+      <div className="absolute inset-0 z-[1] opacity-70 mix-blend-multiply dark:opacity-80">
         <div
           className="absolute inset-0"
           style={{
@@ -49,18 +77,12 @@ export const HeroSection = () => {
           }}
         />
       </div>
-      <div className="absolute inset-0 opacity-30 mix-blend-screen dark:opacity-20">
+      <div className="absolute inset-0 z-[1] opacity-30 mix-blend-screen dark:opacity-20">
         <div className="radial-mask pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.4),_transparent_60%)] dark:bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.12),_transparent_60%)]" />
       </div>
-      <div className="container-default relative z-10 flex flex-col items-center gap-8 py-24 text-center sm:py-28 md:py-32">
-        <motion.span
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="inline-flex w-fit items-center gap-3 rounded-full border border-primary/10 bg-white/60 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-secondary backdrop-blur dark:border-white/20 dark:bg-white/10 dark:text-white/70"
-        >
-          Premium Digital Studio
-        </motion.span>
+      {/* SVG Animation with Parallax */}
+      <HeroAnimation containerRef={sectionRef} />
+      <div className="container-default relative z-[2] flex flex-col items-center justify-center gap-8 py-24 pt-40 text-center sm:py-28 sm:pt-48 md:py-32 md:pt-56">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -69,7 +91,7 @@ export const HeroSection = () => {
         >
           <h1 className="text-3xl font-heading font-semibold leading-tight text-primary dark:text-white sm:text-5xl md:text-6xl">
             <span className="block">Crafting Premium Websites That Drive</span>
-            <span className="relative mt-3 inline-flex h-14 items-center justify-center overflow-hidden text-accent sm:mt-4 sm:h-16">
+            <span className="relative mt-3 inline-flex h-14 items-center justify-center overflow-hidden text-[#0F9E99] sm:mt-4 sm:h-16">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={animatedWords[wordIndex]}
@@ -116,7 +138,7 @@ export const HeroSection = () => {
         <motion.div
           key={index}
           className={cn(
-            'pointer-events-none absolute text-accent/70 dark:text-accent',
+            'pointer-events-none absolute text-[#0F9E99]/70 dark:text-[#0F9E99]',
             className,
           )}
           initial={{ opacity: 0, y: 10 }}

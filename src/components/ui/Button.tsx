@@ -10,11 +10,11 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const styles: Record<ButtonVariant, string> = {
   primary:
-    'bg-accent text-white hover:bg-accent/90 shadow-lg shadow-accent/25 focus-visible:ring-accent/40',
+    'bg-[#0F9E99] text-white hover:bg-[#0d8a85] shadow-lg shadow-[#0F9E99]/25 focus-visible:ring-[#0F9E99]/40',
   secondary:
     'bg-white/10 text-white hover:bg-white/20 border border-white/20 focus-visible:ring-white/30',
   ghost:
-    'bg-transparent text-accent border border-accent/30 hover:border-accent hover:text-accent focus-visible:ring-accent/30',
+    'bg-transparent text-[#0F9E99] border border-[#0F9E99]/30 hover:border-[#0F9E99] hover:text-[#0F9E99] focus-visible:ring-[#0F9E99]/30',
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(

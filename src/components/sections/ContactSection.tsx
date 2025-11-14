@@ -1,11 +1,19 @@
 import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin } from 'lucide-react'
+import { Mail, Phone, MapPin, Instagram, Linkedin, MessageCircle, Github, Dribbble } from 'lucide-react'
+import type { JSX } from 'react'
 import { personalInfo } from '../../data/personalInfo'
 import { ContactForm } from '../ui/ContactForm'
 
 export const ContactSection = () => {
+  const iconMap: Record<string, JSX.Element> = {
+    LinkedIn: <Linkedin size={20} />,
+    Instagram: <Instagram size={20} />,
+    WhatsApp: <MessageCircle size={20} />,
+    Dribbble: <Dribbble size={20} />,
+    GitHub: <Github size={20} />,
+  }
   return (
-    <section id="contact" className="section-padding bg-lightBg dark:bg-slate-950">
+    <section id="contact" className="section-padding bg-lightBg dark:bg-slate-950 w-full overflow-x-hidden">
       <div className="container-default grid gap-16 lg:grid-cols-[1fr_1.1fr] lg:items-start">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -28,25 +36,25 @@ export const ContactSection = () => {
           </div>
           <div className="space-y-4">
             <div className="flex items-center gap-3 text-secondary dark:text-white/70">
-              <Mail size={20} className="text-accent" />
+              <Mail size={20} className="text-[#0F9E99]" />
               <a
                 href={`mailto:${personalInfo.contactEmail}`}
-                className="text-primary transition hover:text-accent dark:text-white"
+                className="text-primary transition hover:text-[#0F9E99] dark:text-white"
               >
                 {personalInfo.contactEmail}
               </a>
             </div>
             <div className="flex items-center gap-3 text-secondary dark:text-white/70">
-              <Phone size={20} className="text-accent" />
+              <Phone size={20} className="text-[#0F9E99]" />
               <a
                 href={`tel:${personalInfo.phone}`}
-                className="text-primary transition hover:text-accent dark:text-white"
+                className="text-primary transition hover:text-[#0F9E99] dark:text-white"
               >
                 {personalInfo.phone}
               </a>
             </div>
             <div className="flex items-center gap-3 text-secondary dark:text-white/70">
-              <MapPin size={20} className="text-accent" />
+              <MapPin size={20} className="text-[#0F9E99]" />
               <span>{personalInfo.location}</span>
             </div>
           </div>
@@ -54,21 +62,22 @@ export const ContactSection = () => {
             <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-secondary dark:text-white/60">
               Connect
             </h3>
-            <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-primary dark:text-white">
+            <div className="mt-4 flex items-center gap-3">
               {personalInfo.socialLinks.map((social) => (
                 <a
                   key={social.label}
                   href={social.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="transition hover:text-accent"
+                  className="transition hover:text-[#0F9E99]"
+                  aria-label={social.label}
                 >
-                  {social.label}
+                  {iconMap[social.label] ?? <span>•</span>}
                 </a>
               ))}
             </div>
           </div>
-          <div className="rounded-3xl border border-dashed border-accent/30 bg-white/70 p-6 text-sm text-secondary dark:bg-slate-900/60 dark:text-white/70">
+          <div className="rounded-3xl border border-dashed border-[#0F9E99]/30 bg-white/70 p-6 text-sm text-secondary dark:bg-slate-900/60 dark:text-white/70">
             <p>
               <span className="font-semibold text-primary dark:text-white">Project Fit:</span> Ideal
               for premium web builds, product design systems, and high-impact redesigns seeking

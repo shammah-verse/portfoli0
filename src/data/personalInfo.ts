@@ -1,5 +1,5 @@
 export const personalInfo = {
-  name: 'Jordan Bennett',
+  name: 'Amos Mathu',
   title: 'Senior Front-End Engineer',
   headline: 'Crafting Premium Websites That Drive Innovation',
   subHeadline: 'Partnering with visionary brands to build elevated digital products.',
