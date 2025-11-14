@@ -1,8 +1,8 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { RefObject, useRef } from 'react'
+import { type RefObject, useRef } from 'react'
 
-interface HeroAnimationProps {
-  containerRef?: RefObject<HTMLElement>
+export interface HeroAnimationProps {
+  containerRef?: RefObject<HTMLElement | null>
 }
 
 export const HeroAnimation = ({ containerRef }: HeroAnimationProps = {}) => {
