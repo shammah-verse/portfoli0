@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { personalInfo } from '../../data/personalInfo'
 
 const imageUrl =
-  'https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=900&q=80'
+  ''
 
 export const AboutSection = () => {
   return (
@@ -81,7 +81,7 @@ export const AboutSection = () => {
         >
           <div className="relative overflow-hidden rounded-[32px] bg-white shadow-xl shadow-slate-900/10 dark:bg-slate-900 dark:shadow-black/40">
             <img
-              src={imageUrl}
+              src={""1}
               alt="Professional headshot"
               loading="lazy"
               className="w-full object-cover"
