@@ -11,7 +11,7 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: 'ecommerce',
+    id: 'Tinkerbags',
     title: 'E-Commerce Experience Platform',
     description:
       'A conversion-optimized storefront for a luxury retail brand featuring guided selling, personalized recommendations, and high-end goods.',
@@ -22,65 +22,31 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/example/ecommerce',
     featured: true,
   },
+  lq6
   {
-    id: 'portfolio',
-    title: 'Premium Creative Portfolio',
+    id: 'Startup Scanner',
+    title: 'Idestrim',
     description:
-      'An immersive portfolio experience with editorial styling, immersive transitions, and a content-driven CMS integration.',
-    image:
-      'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
-    technologies: ['React.js', 'Framer Motion'],
-    liveUrl: 'https://portfolio-phony.vercel.app',
-    githubUrl: 'https://github.com/example/portfolio',
-    featured: false,
-  },
-  {
-    id: 'saas-dashboard',
-    title: 'SaaS Intelligence Dashboard',
-    description:
-      'Enterprise-grade analytics platform featuring real-time data visualisation, adaptive theming, and robust access control.',
+      'Idestream lets founders instantly check whether their startup idea already exists thus helping founders quickly validate originality and positioning before building..',
     image:
       'https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80',
-    technologies: ['React', 'Recharts', 'Tailwind CSS', 'Node.js'],
-    liveUrl: 'https://example.com/saas-dashboard',
+    technologies: ['React', 'Tailwind CSS', 'Springboot'],
+    liveUrl: 'https://idestim.vercel.app',
     githubUrl: 'https://github.com/example/saas-dashboard',
     featured: false,
   },
   {
-    id: 'mobile-app',
-    title: 'Mobile Health Companion',
+    id: 'Foodmart',
+    title: 'Urban Bite',
     description:
-      'Progressive web application that delivers personalised wellness programs with native-feel interactions and offline support.',
-    image:
+      'BiteFlow is a modern food ordering app that lets users discover restaurants, place orders, and track deliveries in real time, all through a fast, clean, and user-friendly interface.'
+   image:
       'https://images.unsplash.com/photo-1523475472560-d2df97ec485c?auto=format&fit=crop&w=1200&q=80',
-    technologies: ['React', 'Workbox', 'Styled Components'],
-    liveUrl: 'https://example.com/mobile-health',
+    technologies: ['Html', 'CSS', 'Javascript'],
+    liveUrl: 'https://food-order-three-delta.vercel.app/',
     githubUrl: 'https://github.com/example/mobile-health',
     featured: false,
-  },
-  {
-    id: 'booking-system',
-    title: 'Luxury Travel Booking System',
-    description:
-      'High-touch booking experience with dynamic pricing, itinerary management, and interactive storytelling components.',
-    image:
-      'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
-    technologies: ['React', 'GraphQL', 'Apollo Client'],
-    liveUrl: 'https://example.com/booking-system',
-    githubUrl: 'https://github.com/example/booking-system',
-    featured: false,
-  },
-  {
-    id: 'analytics-platform',
-    title: 'Advanced Analytics Platform',
-    description:
-      'Scalable analytics environment with predictive insights, guided exploration, and modular data visualisation.',
-    image:
-      'https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=1200&q=80',
-    technologies: ['React', 'Framer Motion', 'D3.js'],
-    liveUrl: 'https://example.com/analytics-platform',
-    githubUrl: 'https://github.com/example/analytics-platform',
-    featured: true,
-  },
+  };
+  
 ]
 
