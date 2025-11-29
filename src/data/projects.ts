@@ -14,11 +14,11 @@ export const projects: Project[] = [
     id: 'ecommerce',
     title: 'E-Commerce Experience Platform',
     description:
-      'A conversion-optimized storefront for a luxury retail brand featuring guided selling, personalized recommendations, and high-performance architecture.',
+      'A conversion-optimized storefront for a luxury retail brand featuring guided selling, personalized recommendations, and high-end goods.',
     image:
       'https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=1200&q=80',
-    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Stripe API'],
-    liveUrl: 'https://example.com/ecommerce',
+    technologies: ['Html', 'BootstrapCSS', 'Mpesa API'],
+    liveUrl: 'https://tinkerbags.vercel.app,
     githubUrl: 'https://github.com/example/ecommerce',
     featured: true,
   },
@@ -29,8 +29,8 @@ export const projects: Project[] = [
       'An immersive portfolio experience with editorial styling, immersive transitions, and a content-driven CMS integration.',
     image:
       'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
-    technologies: ['Next.js', 'Framer Motion', 'Sanity'],
-    liveUrl: 'https://example.com/portfolio',
+    technologies: ['React.js', 'Framer Motion'],
+    liveUrl: 'https://portfolio-phony.vercel.app',
     githubUrl: 'https://github.com/example/portfolio',
     featured: false,
   },
