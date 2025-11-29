@@ -80,12 +80,7 @@ export const AboutSection = () => {
           className="relative"
         >
           <div className="relative overflow-hidden rounded-[32px] bg-white shadow-xl shadow-slate-900/10 dark:bg-slate-900 dark:shadow-black/40">
-            <img
-              src={""1}
-              alt="Professional headshot"
-              loading="lazy"
-              className="w-full object-cover"
-            />
+            
           </div>
           <div className="absolute -bottom-8 left-1/2 w-[85%] -translate-x-1/2 rounded-3xl bg-white p-6 shadow-xl shadow-slate-900/10 dark:bg-slate-900 dark:shadow-black/30">
             <p className="text-sm font-semibold text-primary dark:text-white">
