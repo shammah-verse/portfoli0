@@ -36,8 +36,8 @@ export const Navbar = () => {
           onClick={() => scroll.scrollToTop()}
           className="text-lg font-heading font-semibold tracking-wide"
         >
-          Premium
-          <span className="text-[#0F9E99]">Studio</span>
+          Shammah
+          <span className="text-[#0F9E99]">Mathu</span>
         </button>
         <nav className="hidden items-center gap-6 xl:gap-10 lg:flex">
           {navigationItems.map((item) => (
