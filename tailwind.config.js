@@ -14,6 +14,7 @@ export default {
       fontFamily: {
         heading: ['"Playfair Display"', 'serif'],
         body: ['Inter', 'sans-serif'],
+        logo: ['"Cormorant Garamond"', 'serif'],
       },
       backgroundImage: {
         'hero-gradient': 'linear-gradient(135deg, rgba(240,241,245,0.95) 0%, rgba(226,222,215,0.9) 100%)',

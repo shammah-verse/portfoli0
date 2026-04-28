@@ -33,7 +33,7 @@ export const PortfolioSection = () => {
         </div>
         <motion.div
           style={{ y: projectsY }}
-          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 sm:gap-7 lg:gap-8"
+          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 sm:gap-7 lg:gap-8 auto-rows-fr"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}

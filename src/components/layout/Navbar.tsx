@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Instagram, Linkedin, Menu, Moon, Sun, MessageCircle, X } from 'lucide-react'
 import { navigationItems } from '../../data/navigation'
 import { Button } from '../ui/Button'
+import { NavLink } from '../ui/NavLink'
 import { useScrollDetection } from '../../hooks/useScrollDetection'
 import { cn } from '../../lib/utils'
 import { useTheme } from '../../hooks/useTheme'
@@ -34,54 +35,43 @@ export const Navbar = () => {
         <button
           type="button"
           onClick={() => scroll.scrollToTop()}
-          className="text-lg font-heading font-semibold tracking-wide"
+          className="text-lg font-logo font-semibold tracking-widest flex-shrink-0 text-primary dark:text-white transition-colors duration-500"
         >
-          Shammah
-          <span className="text-[#0F9E99]">Mathu</span>
+          maThu
         </button>
-        <nav className="hidden items-center gap-6 xl:gap-10 lg:flex">
+        <nav className="hidden items-center gap-3 xl:gap-5 lg:flex ml-auto mr-8">
           {navigationItems.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              spy
-              smooth
-              offset={-80}
-              duration={600}
-              className="cursor-pointer text-sm font-medium uppercase tracking-[0.2em] text-inherit transition hover:text-[#0F9E99]"
-            >
-              {item.label}
-            </Link>
+            <NavLink key={item.to} to={item.to} label={item.label} />
           ))}
         </nav>
         <div className="hidden items-center gap-4 lg:flex">
-          <div className="flex items-center gap-3 text-sm">
+          <div className="flex items-center gap-4 ml-2">
             <a
               href={personalInfo.whatsapp}
               target="_blank"
               rel="noreferrer"
-              className="transition hover:text-[#0F9E99]"
+              className="inline-flex items-center justify-center h-8 w-8 rounded-full transition duration-200 hover:bg-[#0F9E99]/10 hover:text-[#0F9E99] text-secondary dark:text-white/60 dark:hover:text-[#0F9E99]"
               aria-label="WhatsApp"
             >
-              <MessageCircle size={20} />
+              <MessageCircle size={16} />
             </a>
             <a
               href={personalInfo.instagram}
               target="_blank"
               rel="noreferrer"
-              className="transition hover:text-[#0F9E99]"
+              className="inline-flex items-center justify-center h-8 w-8 rounded-full transition duration-200 hover:bg-[#0F9E99]/10 hover:text-[#0F9E99] text-secondary dark:text-white/60 dark:hover:text-[#0F9E99]"
               aria-label="Instagram"
             >
-              <Instagram size={20} />
+              <Instagram size={16} />
             </a>
             <a
               href={personalInfo.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="transition hover:text-[#0F9E99]"
+              className="inline-flex items-center justify-center h-8 w-8 rounded-full transition duration-200 hover:bg-[#0F9E99]/10 hover:text-[#0F9E99] text-secondary dark:text-white/60 dark:hover:text-[#0F9E99]"
               aria-label="LinkedIn"
             >
-              <Linkedin size={20} />
+              <Linkedin size={16} />
             </a>
           </div>
           <button

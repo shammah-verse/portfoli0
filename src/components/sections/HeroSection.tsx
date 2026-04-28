@@ -82,7 +82,7 @@ export const HeroSection = () => {
       </div>
       {/* SVG Animation with Parallax */}
       <HeroAnimation containerRef={sectionRef} />
-      <div className="container-default relative z-[2] flex flex-col items-center justify-center gap-8 py-24 pt-40 text-center sm:py-28 sm:pt-48 md:py-32 md:pt-56">
+      <div className="container-default relative z-[2] flex flex-col items-center justify-center gap-8 py-24 pt-32 text-center sm:py-28 sm:pt-40 md:py-32 md:pt-48">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -90,7 +90,7 @@ export const HeroSection = () => {
           className="max-w-3xl space-y-4 px-2 sm:px-0 md:max-w-4xl"
         >
           <h1 className="text-3xl font-heading font-semibold leading-tight text-primary dark:text-white sm:text-5xl md:text-6xl">
-            <span className="block">Crafting Premium Websites That Drive</span>
+            <span className="block">Crafting Premium Systems That Drive</span>
             <span className="relative mt-3 inline-flex h-14 items-center justify-center overflow-hidden text-[#0F9E99] sm:mt-4 sm:h-16">
               <AnimatePresence mode="wait">
                 <motion.span
@@ -113,8 +113,7 @@ export const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="max-w-2xl text-lg text-secondary dark:text-white/70"
         >
-          Our expert team combines design, technology, and strategy to build custom websites that
-          elevate your business.
+          I create custom web platforms engineered for growth—where design, performance, and business strategy align to maximize conversions and revenue.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 30 }}

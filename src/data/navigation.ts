@@ -4,7 +4,6 @@ export interface NavigationItem {
 }
 
 export const navigationItems: NavigationItem[] = [
-  { label: 'Home', to: 'home' },
   { label: 'About', to: 'about' },
   { label: 'Services', to: 'services' },
   { label: 'Portfolio', to: 'portfolio' },
