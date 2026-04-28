@@ -5,7 +5,7 @@ export const personalInfo = {
   subHeadline: 'Partnering with visionary brands to build elevated digital products.',
   bio: `I build custom full-stack platforms engineered for scale—combining modern front-end technologies with robust Java (Spring Boot) backends to create systems that convert, perform, and grow with your business.`,
   skills: ['React', 'TypeScript', 'Tailwind CSS', 'UI/UX Design', 'Git/Github', 'Springboot', 'Java', 'Python'],
-  resumeUrl: '#',
+  resumeUrl: '../assets/ShammahCV.pdf.pdf',
   stats: [
     { label: 'Projects Delivered', value: '20+' },
     { label: 'Years Experience', value: '2+' },

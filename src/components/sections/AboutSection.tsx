@@ -1,8 +1,7 @@
 import { motion } from 'framer-motion'
 import { personalInfo } from '../../data/personalInfo'
 
-const imageUrl =
-  ''
+//const imageUrl = 'https://images.0'
 
 export const AboutSection = () => {
   return (

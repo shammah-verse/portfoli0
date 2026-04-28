@@ -24,13 +24,13 @@ export const projects: Project[] = [
   },
   {
     id: 'Startup Scanner',
-    title: 'Idestrim',
+    title: 'Events Solutions',
     description:
-      'Idestream lets founders instantly check whether their startup idea already exists thus helping founders quickly validate originality and positioning before building.',
+      'A Full-stack event services marketplace enabling users to discover, browse, and book venues, vendors, and event-related services.',
     image:
       'https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80',
     technologies: ['React', 'Tailwind CSS', 'Springboot'],
-    liveUrl: 'https://idestim.vercel.app',
+    liveUrl: 'http://events-thika.vercel.app/',
     githubUrl: 'https://github.com/example/saas-dashboard',
     featured: false,
   },
