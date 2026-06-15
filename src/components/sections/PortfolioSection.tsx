@@ -17,7 +17,7 @@ export const PortfolioSection = () => {
   return (
     <section ref={sectionRef} id="portfolio" className="section-padding bg-background dark:bg-slate-950 relative overflow-hidden w-full">
       {/* SVG Animation with Parallax */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 hidden md:block">
         <HeroAnimation containerRef={sectionRef} />
       </div>
       <div className="container-default space-y-12 relative z-10">

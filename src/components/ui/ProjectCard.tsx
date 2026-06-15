@@ -49,7 +49,7 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 text-[#0F9E99] transition hover:text-[#0F9E99]/70"
+              className="inline-flex items-center gap-2 text-[#0F9E99] transition-all hover:text-[#0F9E99]/70 active:scale-95 hover:translate-x-1"
             >
               <ExternalLink size={18} />
               Live View
@@ -60,7 +60,7 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
               href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 text-primary transition hover:text-[#0F9E99] dark:text-white"
+              className="inline-flex items-center gap-2 text-primary transition-all hover:text-[#0F9E99] dark:text-white active:scale-95 hover:translate-x-1"
             >
               <Github size={18} />
               GitHub
