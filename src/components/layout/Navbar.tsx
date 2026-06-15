@@ -31,7 +31,7 @@ export const Navbar = () => {
         'w-full overflow-x-hidden',
       )}
     >
-      <div className="container-default flex items-center justify-between py-3 sm:py-4 w-full max-w-full">
+      <div className="container-default relative flex items-center justify-between py-3 sm:py-4 w-full max-w-full">
         <button
           type="button"
           onClick={() => {
@@ -45,12 +45,27 @@ export const Navbar = () => {
         >
           maThu
         </button>
-        <nav className="hidden items-center gap-3 xl:gap-5 lg:flex ml-auto mr-8">
+        <nav className="hidden items-center justify-center gap-3 xl:gap-5 lg:flex absolute left-1/2 -translate-x-1/2">
           {navigationItems.map((item) => (
             <NavLink key={item.to} to={item.to} label={item.label} />
           ))}
         </nav>
         <div className="hidden items-center gap-4 lg:flex">
+          <Button
+            variant="primary"
+            onClick={() => {
+              if (window.location.pathname !== '/') {
+                window.location.href = '/#contact'
+              } else {
+                const element = document.getElementById('contact')
+                if (element) {
+                  element.scrollIntoView({ behavior: 'smooth' })
+                }
+              }
+            }}
+          >
+            Start a Project
+          </Button>
           <div className="flex items-center gap-4 ml-2">
             <a
               href={personalInfo.whatsapp}
@@ -88,21 +103,6 @@ export const Navbar = () => {
           >
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <Button
-            variant="primary"
-            onClick={() => {
-              if (window.location.pathname !== '/') {
-                window.location.href = '/#contact'
-              } else {
-                const element = document.getElementById('contact')
-                if (element) {
-                  element.scrollIntoView({ behavior: 'smooth' })
-                }
-              }
-            }}
-          >
-            Start a Project
-          </Button>
         </div>
         <button
           type="button"
