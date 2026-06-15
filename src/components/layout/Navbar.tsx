@@ -41,7 +41,7 @@ export const Navbar = () => {
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }
           }}
-          className="text-3xl font-logo font-bold tracking-widest flex-shrink-0 text-primary dark:text-white transition-colors duration-500 animate-bounce"
+          className="text-3xl font-logo font-bold tracking-widest flex-shrink-0 text-primary dark:text-white transition-colors duration-500"
         >
           maThu
         </button>
