@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, animateScroll as scroll, scroller } from 'react-scroll'
+import { animateScroll as scroll, scroller } from 'react-scroll'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Instagram, Linkedin, Menu, Moon, Sun, MessageCircle, X } from 'lucide-react'
 import { navigationItems } from '../../data/navigation'
@@ -34,10 +34,16 @@ export const Navbar = () => {
       <div className="container-default flex items-center justify-between py-3 sm:py-4 w-full max-w-full">
         <button
           type="button"
-          onClick={() => scroll.scrollToTop()}
-          className="text-lg font-logo font-semibold tracking-widest flex-shrink-0 text-primary dark:text-white transition-colors duration-500"
+          onClick={() => {
+            if (window.location.pathname !== '/') {
+              window.location.href = '/'
+            } else {
+              scroll.scrollToTop()
+            }
+          }}
+          className="text-lg font-logo font-semibold tracking-widest flex-shrink-0 text-primary dark:text-white transition-colors duration-500 lowercase"
         >
-          maThu
+          mathu
         </button>
         <nav className="hidden items-center gap-3 xl:gap-5 lg:flex ml-auto mr-8">
           {navigationItems.map((item) => (
@@ -84,13 +90,17 @@ export const Navbar = () => {
           </button>
           <Button
             variant="primary"
-            onClick={() =>
-              scroller.scrollTo('contact', {
-                smooth: true,
-                offset: -80,
-                duration: 600,
-              })
-            }
+            onClick={() => {
+              if (window.location.pathname !== '/') {
+                window.location.href = '/#contact'
+              } else {
+                scroller.scrollTo('contact', {
+                  smooth: true,
+                  offset: -80,
+                  duration: 600,
+                })
+              }
+            }}
           >
             Start a Project
           </Button>
@@ -124,27 +134,26 @@ export const Navbar = () => {
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: 0.05 * index }}
                 >
-                  <Link
+                  <NavLink
                     to={item.to}
-                    spy
-                    smooth
-                    offset={-70}
-                    duration={600}
-                    className="block cursor-pointer text-lg font-medium tracking-wide"
+                    label={item.label}
+                    className="block text-lg font-medium tracking-wide lowercase"
                     onClick={handleNavClick}
-                  >
-                    {item.label}
-                  </Link>
+                  />
                 </motion.div>
               ))}
               <Button
                 variant="primary"
                 onClick={() => {
-                  scroller.scrollTo('contact', {
-                    smooth: true,
-                    offset: -70,
-                    duration: 600,
-                  })
+                  if (window.location.pathname !== '/') {
+                    window.location.href = '/#contact'
+                  } else {
+                    scroller.scrollTo('contact', {
+                      smooth: true,
+                      offset: -70,
+                      duration: 600,
+                    })
+                  }
                   handleNavClick()
                 }}
               >

@@ -3,7 +3,7 @@ export const personalInfo = {
   title: 'Junior Backend-End Engineer',
   headline: 'Building high-performance digital experiences that convert.',
   subHeadline: 'Partnering with visionary brands to build elevated digital products.',
-  bio: `I build custom full-stack platforms engineered for scale—combining modern front-end technologies with robust Java (Spring Boot) backends to create systems that convert, perform, and grow with your business.`,
+  bio: `I build custom full-stack platforms engineered for scale, combining modern front-end technologies with robust Java (Spring Boot) backends to create systems that convert, perform, and grow with your business.`,
   skills: ['React', 'TypeScript', 'Tailwind CSS', 'UI/UX Design', 'Git/Github', 'Springboot', 'Java', 'Python'],
   resumeUrl: '/src/assets/MathuCV.pdf',
   stats: [

@@ -1,11 +1,13 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { projects } from '../../data/projects'
 import { ProjectCard } from '../ui/ProjectCard'
 import { HeroAnimation } from '../ui/HeroAnimation'
+import { Button } from '../ui/Button'
 
 export const PortfolioSection = () => {
   const sectionRef = useRef<HTMLElement>(null)
+  const [visibleCount, setVisibleCount] = useState(3)
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start end', 'end start'],
@@ -39,10 +41,18 @@ export const PortfolioSection = () => {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
-          {projects.map((project, index) => (
+          {projects.slice(0, visibleCount).map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </motion.div>
+        
+        {visibleCount < projects.length && (
+          <div className="flex justify-center mt-12">
+            <Button variant="primary" onClick={() => setVisibleCount((prev) => prev + 3)}>
+              Load More Projects
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   )

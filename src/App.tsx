@@ -1,39 +1,25 @@
-import { Element } from 'react-scroll'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
-import { HeroSection } from './components/sections/HeroSection'
-import { AboutSection } from './components/sections/AboutSection'
-import { ServicesSection } from './components/sections/ServicesSection'
-import { PortfolioSection } from './components/sections/PortfolioSection'
-import { ContactSection } from './components/sections/ContactSection'
-import { TestimonialsSection } from './components/sections/TestimonialsSection'
+import { Home } from './pages/Home'
+import { Blog } from './pages/Blog'
+import { BlogPost } from './pages/BlogPost'
 
 const App = () => {
   return (
-    <div className="relative min-h-screen bg-background text-primary transition-colors duration-500 dark:bg-slate-950 dark:text-white overflow-x-hidden">
-      <Navbar />
-      <main className="relative w-full overflow-x-hidden">
-        <Element name="home">
-          <HeroSection />
-        </Element>
-        <Element name="about">
-          <AboutSection />
-        </Element>
-        <Element name="services">
-          <ServicesSection />
-        </Element>
-        <Element name="portfolio">
-          <PortfolioSection />
-        </Element>
-        <Element name="testimonials">
-          <TestimonialsSection />
-        </Element>
-        <Element name="contact">
-          <ContactSection />
-        </Element>
-      </main>
-      <Footer />
-    </div>
+    <Router>
+      <div className="relative min-h-screen bg-background text-primary transition-colors duration-500 dark:bg-slate-950 dark:text-white overflow-x-hidden">
+        <Navbar />
+        <main className="relative w-full overflow-x-hidden">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:id" element={<BlogPost />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </Router>
   )
 }
 
