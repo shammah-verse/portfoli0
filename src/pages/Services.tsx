@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
-import { Code, Palette, Smartphone } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Code, Palette, Smartphone, ArrowRight } from 'lucide-react'
 import { servicesData } from '../data/services'
 import { SEO } from '../components/seo/SEO'
 
@@ -11,111 +12,87 @@ const iconMap: Record<string, React.ElementType> = {
 
 export const ServicesPage = () => {
   return (
-    <div className="bg-background dark:bg-slate-950 min-h-screen pt-32 pb-24">
+    <div className="bg-background dark:bg-slate-950 min-h-screen pt-32 pb-24 overflow-hidden">
       <SEO 
         title="Expert Web & Mobile Development Services | Mathu" 
         description="Comprehensive digital solutions from UI/UX design to robust web and mobile development architectures." 
         url="https://amosverse-portfolio.vercel.app/services" 
       />
-      <div className="container-default">
+      
+      {/* Abstract Background Elements */}
+      <div className="absolute top-40 -left-20 w-72 h-72 bg-[#0F9E99]/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-96 -right-20 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
+
+      <div className="container-default relative z-10">
         <div className="max-w-3xl mb-16">
-          <span className="text-sm font-semibold uppercase tracking-[0.4em] text-secondary dark:text-white/60">
-            Our Services
+          <span className="text-sm font-semibold uppercase tracking-[0.4em] text-[#0F9E99]">
+            Service Directory
           </span>
-          <h1 className="mt-5 text-4xl font-heading text-primary dark:text-white sm:text-5xl">
-            Detailed Service Capabilities & Standalone Apps.
+          <h1 className="mt-5 text-4xl font-heading text-primary dark:text-white sm:text-5xl md:text-6xl leading-tight">
+            Our Digital Capabilities.
           </h1>
-          <p className="mt-6 text-lg text-secondary dark:text-white/70">
-            Explore our core competencies detailed in an extensive, wiki-style breakdown. Discover our standalone applications, the technical hurdles we've overcome, and the precise tech stacks we employ.
+          <p className="mt-6 text-xl text-secondary dark:text-white/70">
+            Explore our core competencies detailed in an extensive breakdown. We craft highly scalable systems, immersive mobile applications, and intuitive user experiences.
           </p>
         </div>
 
-        <div className="space-y-24">
-          {servicesData.map((service) => {
+        {/* Bento Grid Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {servicesData.map((service, index) => {
             const Icon = iconMap[service.iconName] || Code
 
             return (
-              <motion.section
+              <motion.div
                 key={service.id}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.6 }}
-                id={service.id}
-                className="scroll-mt-32"
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                className={`group relative rounded-3xl overflow-hidden p-8 flex flex-col h-full ${
+                  index === 0 ? 'md:col-span-2 lg:col-span-2 bg-gradient-to-br from-slate-900 to-slate-800 border-none text-white shadow-2xl' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/5 shadow-xl shadow-slate-900/5 dark:shadow-black/20'
+                }`}
               >
-                <div className="border-b border-slate-200 dark:border-white/10 pb-8 mb-8">
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#0F9E99]/10 text-[#0F9E99]">
-                      <Icon size={24} />
-                    </div>
-                    <h2 className="text-3xl font-heading font-semibold text-primary dark:text-white">
-                      {service.title}
-                    </h2>
+                {index === 0 && (
+                  <div className="absolute inset-0 bg-[#0F9E99]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+                )}
+
+                <div className={`mb-8 inline-flex h-16 w-16 items-center justify-center rounded-2xl ${
+                  index === 0 ? 'bg-white/10 text-white' : 'bg-[#0F9E99]/10 text-[#0F9E99]'
+                }`}>
+                  <Icon size={32} />
+                </div>
+                
+                <h2 className={`text-2xl font-semibold mb-4 font-heading ${
+                  index === 0 ? 'text-white' : 'text-primary dark:text-white'
+                }`}>
+                  {service.title}
+                </h2>
+                
+                <p className={`text-lg mb-8 leading-relaxed flex-1 ${
+                  index === 0 ? 'text-white/80' : 'text-secondary dark:text-white/70'
+                }`}>
+                  {service.shortDescription}
+                </p>
+
+                <div className="mt-auto">
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    <span className={`text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full ${
+                      index === 0 ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-secondary dark:text-white/70'
+                    }`}>
+                      {service.apps.length} Built Apps
+                    </span>
                   </div>
-                  <p className="text-lg leading-relaxed text-secondary dark:text-white/80 max-w-4xl">
-                    {service.detailedDescription}
-                  </p>
+
+                  <Link
+                    to={`/services/${service.id}`}
+                    className={`inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest transition-colors ${
+                      index === 0 ? 'text-white hover:text-white/70' : 'text-[#0F9E99] hover:text-[#0d8a85]'
+                    }`}
+                  >
+                    View Details <ArrowRight size={16} />
+                  </Link>
                 </div>
-
-                <div className="space-y-16">
-                  {service.apps.map((app) => (
-                    <article key={app.id} className="grid md:grid-cols-2 gap-8 lg:gap-12 items-start">
-                      <div className="order-2 md:order-1 space-y-6">
-                        <div>
-                          <h3 className="text-2xl font-semibold text-primary dark:text-white mb-2">
-                            {app.name}
-                          </h3>
-                          <span className="text-sm font-medium text-secondary dark:text-white/60">
-                            Completed: {app.date}
-                          </span>
-                        </div>
-
-                        <div className="flex flex-wrap gap-2">
-                          {app.techStack.map((tech) => (
-                            <span
-                              key={tech}
-                              className="rounded-full bg-lightBg px-3 py-1 text-xs font-semibold text-secondary dark:bg-slate-800 dark:text-white/70"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="space-y-4">
-                          <div>
-                            <h4 className="text-sm font-semibold uppercase tracking-widest text-[#0F9E99] mb-2">
-                              Problem Encountered
-                            </h4>
-                            <p className="text-secondary dark:text-white/80 leading-relaxed">
-                              {app.problemEncountered}
-                            </p>
-                          </div>
-                          <div>
-                            <h4 className="text-sm font-semibold uppercase tracking-widest text-[#0F9E99] mb-2">
-                              Solution & Outcomes
-                            </h4>
-                            <p className="text-secondary dark:text-white/80 leading-relaxed">
-                              {app.solution}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="order-1 md:order-2">
-                        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-lg border border-slate-200/50 dark:border-white/5">
-                          <img
-                            src={app.screenshot}
-                            alt={`${app.name} interface`}
-                            loading="lazy"
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </motion.section>
+              </motion.div>
             )
           })}
         </div>

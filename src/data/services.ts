@@ -29,7 +29,7 @@ export const servicesData: ServiceDetail[] = [
         id: 'fintech-dashboard',
         name: 'FinDash Analytics Portal',
         date: 'October 2025',
-        screenshot: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+        screenshot: '/assets/findash.png',
         techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Redux Toolkit', 'Recharts'],
         problemEncountered: 'Handling millions of data points on the client side caused severe render blocking and frame rate drops during data visualization filtering.',
         solution: 'Implemented Web Workers to offload data processing from the main thread and utilized virtualized lists for rendering large datasets, resulting in a smooth 60fps experience.'
@@ -38,7 +38,7 @@ export const servicesData: ServiceDetail[] = [
         id: 'ecommerce-store',
         name: 'Lumina Storefront',
         date: 'March 2026',
-        screenshot: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80',
+        screenshot: '/assets/lumina.png',
         techStack: ['Next.js', 'Stripe API', 'Prisma', 'PostgreSQL'],
         problemEncountered: 'The initial SSR implementation led to slow TTFB (Time to First Byte) during high-traffic sales events.',
         solution: 'Transitioned heavily to Incremental Static Regeneration (ISR) and aggressively cached non-user-specific data using Redis, dropping load times by 400ms.'
@@ -56,7 +56,7 @@ export const servicesData: ServiceDetail[] = [
         id: 'health-tracker',
         name: 'Pulse Health App',
         date: 'January 2026',
-        screenshot: 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=1200&q=80',
+        screenshot: '/assets/pulse.png',
         techStack: ['React Native', 'Expo', 'Zustand', 'Firebase'],
         problemEncountered: 'Syncing offline health metrics with the cloud server reliably without draining the device battery or causing merge conflicts.',
         solution: 'Integrated a local SQLite database coupled with a background sync queue that utilizes exponential backoff and conflict-free replicated data types (CRDTs) to ensure data integrity.'
@@ -74,7 +74,7 @@ export const servicesData: ServiceDetail[] = [
         id: 'banking-ui',
         name: 'NeoBank Redesign',
         date: 'July 2025',
-        screenshot: 'https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?auto=format&fit=crop&w=1200&q=80',
+        screenshot: '/assets/neobank.png',
         techStack: ['Figma', 'Framer', 'Adobe After Effects'],
         problemEncountered: 'The legacy banking app had an overwhelmingly cluttered interface that intimidated older demographics, leading to high support call volumes.',
         solution: 'Conducted extensive user testing to establish a progressive disclosure model. We hid advanced features behind contextual menus and introduced a conversational UI for complex transactions, cutting support tickets by 35%.'
