@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Code, Palette, Smartphone } from 'lucide-react'
 import { servicesData } from '../data/services'
+import { SEO } from '../components/seo/SEO'
 
 const iconMap: Record<string, React.ElementType> = {
   Code,
@@ -11,6 +12,11 @@ const iconMap: Record<string, React.ElementType> = {
 export const ServicesPage = () => {
   return (
     <div className="bg-background dark:bg-slate-950 min-h-screen pt-32 pb-24">
+      <SEO 
+        title="Expert Web & Mobile Development Services | Mathu" 
+        description="Comprehensive digital solutions from UI/UX design to robust web and mobile development architectures." 
+        url="https://mathu.portfolio.com/services" 
+      />
       <div className="container-default">
         <div className="max-w-3xl mb-16">
           <span className="text-sm font-semibold uppercase tracking-[0.4em] text-secondary dark:text-white/60">

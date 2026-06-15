@@ -1,10 +1,16 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { caseStudies } from '../data/blog'
+import { SEO } from '../components/seo/SEO'
 
 export const Blog = () => {
   return (
     <div className="section-padding bg-background dark:bg-slate-950 min-h-screen pt-32">
+      <SEO 
+        title="Technical Case Studies & Engineering Blog | Mathu" 
+        description="Deep dives into complex technical challenges, engineering case studies, and advanced system architecture patterns." 
+        url="https://mathu.portfolio.com/blog" 
+      />
       <div className="container-default">
         <div className="max-w-2xl mb-12">
           <span className="text-sm font-semibold uppercase tracking-[0.4em] text-secondary dark:text-white/60">

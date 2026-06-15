@@ -1,25 +1,34 @@
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Calendar, Tag } from 'lucide-react'
 import { caseStudies } from '../data/blog'
+import { SEO } from '../components/seo/SEO'
 
 export const BlogPost = () => {
   const { id } = useParams()
-  const study = caseStudies.find((c) => c.id === id)
+  const post = caseStudies.find((p) => p.id === id)
 
-  if (!study) {
+  if (!post) {
     return (
-      <div className="section-padding bg-background dark:bg-slate-950 min-h-screen pt-32 text-center">
-        <h1 className="text-3xl text-primary dark:text-white">Case Study Not Found</h1>
-        <Link to="/blog" className="mt-8 inline-flex items-center text-[#0F9E99]">
-          <ArrowLeft className="mr-2" size={16} /> Back to Blog
-        </Link>
+      <div className="min-h-screen flex items-center justify-center bg-background dark:bg-slate-950">
+        <div className="text-center">
+          <h1 className="text-3xl font-bold text-primary dark:text-white mb-4">Post Not Found</h1>
+          <Link to="/blog" className="text-[#0F9E99] hover:underline">
+            Return to Blog
+          </Link>
+        </div>
       </div>
     )
   }
 
   return (
-    <article className="section-padding bg-background dark:bg-slate-950 min-h-screen pt-32 pb-24">
+    <article className="bg-background dark:bg-slate-950 min-h-screen pt-32 pb-24">
+      <SEO 
+        title={`${post.title} | Technical Case Study`} 
+        description={post.excerpt} 
+        type="article"
+        url={`https://mathu.portfolio.com/blog/${post.id}`} 
+      />
       <div className="container-default max-w-3xl">
         <Link
           to="/blog"
@@ -34,7 +43,7 @@ export const BlogPost = () => {
           transition={{ duration: 0.6 }}
         >
           <h1 className="text-4xl font-heading text-primary dark:text-white sm:text-5xl mb-12">
-            {study.title}
+            {post.title}
           </h1>
 
           <div className="space-y-12">
@@ -43,7 +52,7 @@ export const BlogPost = () => {
                 Problem Statement
               </h2>
               <p className="text-lg leading-relaxed text-secondary dark:text-white/80">
-                {study.problemStatement}
+                {post.problemStatement}
               </p>
             </section>
 
@@ -52,7 +61,7 @@ export const BlogPost = () => {
                 Technical Architecture
               </h2>
               <p className="text-lg leading-relaxed text-secondary dark:text-white/80">
-                {study.technicalArchitecture}
+                {post.technicalArchitecture}
               </p>
             </section>
 
@@ -61,7 +70,7 @@ export const BlogPost = () => {
                 Key Engineering Decisions
               </h2>
               <p className="text-lg leading-relaxed text-secondary dark:text-white/80">
-                {study.keyEngineeringDecisions}
+                {post.keyEngineeringDecisions}
               </p>
             </section>
 
@@ -70,7 +79,7 @@ export const BlogPost = () => {
                 Outcomes
               </h2>
               <p className="text-lg leading-relaxed text-secondary dark:text-white/80">
-                {study.outcomes}
+                {post.outcomes}
               </p>
             </section>
           </div>
