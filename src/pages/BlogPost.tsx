@@ -27,7 +27,7 @@ export const BlogPost = () => {
         title={`${post.title} | Technical Case Study`} 
         description={post.problemStatement} 
         type="article"
-        url={`https://mathu.portfolio.com/blog/${post.id}`} 
+        url={`https://amosverse-portfolio.vercel.app/blog/${post.id}`} 
       />
       <div className="container-default max-w-3xl">
         <Link

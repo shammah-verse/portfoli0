@@ -9,7 +9,7 @@ export const Blog = () => {
       <SEO 
         title="Technical Case Studies & Engineering Blog | Mathu" 
         description="Deep dives into complex technical challenges, engineering case studies, and advanced system architecture patterns." 
-        url="https://mathu.portfolio.com/blog" 
+        url="https://amosverse-portfolio.vercel.app/blog" 
       />
       <div className="container-default">
         <div className="max-w-2xl mb-12">

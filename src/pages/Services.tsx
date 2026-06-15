@@ -15,7 +15,7 @@ export const ServicesPage = () => {
       <SEO 
         title="Expert Web & Mobile Development Services | Mathu" 
         description="Comprehensive digital solutions from UI/UX design to robust web and mobile development architectures." 
-        url="https://mathu.portfolio.com/services" 
+        url="https://amosverse-portfolio.vercel.app/services" 
       />
       <div className="container-default">
         <div className="max-w-3xl mb-16">
