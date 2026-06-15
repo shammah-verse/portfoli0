@@ -32,25 +32,27 @@ export const Navbar = () => {
       )}
     >
       <div className="container-default flex items-center justify-between py-3 sm:py-4 w-full max-w-full gap-4 xl:gap-8">
-        <button
-          type="button"
-          onClick={() => {
-            if (window.location.pathname !== '/') {
-              window.location.href = '/'
-            } else {
-              window.scrollTo({ top: 0, behavior: 'smooth' })
-            }
-          }}
-          className="text-3xl font-logo font-bold tracking-widest flex-shrink-0 text-primary dark:text-white transition-colors duration-500"
-        >
-          maThu
-        </button>
+        <div className="flex-1 flex justify-start">
+          <button
+            type="button"
+            onClick={() => {
+              if (window.location.pathname !== '/') {
+                window.location.href = '/'
+              } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              }
+            }}
+            className="text-3xl font-logo font-bold tracking-widest flex-shrink-0 text-primary dark:text-white transition-colors duration-500"
+          >
+            maThu
+          </button>
+        </div>
         <nav className="hidden items-center justify-center gap-3 xl:gap-5 lg:flex flex-1">
           {navigationItems.map((item) => (
             <NavLink key={item.to} to={item.to} label={item.label} />
           ))}
         </nav>
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="hidden items-center gap-4 lg:flex flex-1 justify-end">
           <Button
             variant="primary"
             onClick={() => {

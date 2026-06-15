@@ -92,7 +92,7 @@ export const ServicesSection = () => {
         >
           <a
             href="/services"
-            className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-sm font-semibold tracking-wide text-white transition hover:bg-primary/90 dark:bg-white dark:text-primary dark:hover:bg-white/90"
+            className="inline-flex h-12 items-center justify-center rounded-full bg-blue-600 px-8 text-sm font-semibold tracking-wide text-white transition hover:bg-blue-700 dark:bg-blue-600 dark:text-white dark:hover:bg-blue-700"
           >
             View Detailed Services
           </a>
