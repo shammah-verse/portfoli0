@@ -22,13 +22,31 @@ export const ContactForm = () => {
   const onSubmit = async (values: ContactFormValues) => {
     try {
       setStatusMessage(null)
-      await new Promise((resolve) => setTimeout(resolve, 500))
-      console.log('Form submission', values)
-      setStatusMessage('Thanks! Your message has been received. I will respond within 24 hours.')
-      reset()
+      const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT || 'https://formspree.io/f/mpqebwye'
+      
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(values),
+      })
+
+      if (response.ok) {
+        setStatusMessage('Thanks! Your message has been received. I will respond within 24 hours.')
+        reset()
+      } else {
+        const data = await response.json()
+        if (Object.hasOwn(data, 'errors')) {
+          setStatusMessage(data.errors.map((error: any) => error.message).join(', '))
+        } else {
+          setStatusMessage('Oops! There was a problem submitting your form.')
+        }
+      }
     } catch (error) {
       console.error(error)
-      setStatusMessage('Something went wrong. Please try again later.')
+      setStatusMessage('Something went wrong. Please check your internet connection and try again.')
     }
   }
 
