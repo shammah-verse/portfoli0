@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { Code, Palette, Smartphone, Zap, Search, BarChart3 } from 'lucide-react'
 
 const services = [
@@ -90,12 +91,12 @@ export const ServicesSection = () => {
           viewport={{ once: true }}
           className="mt-12 flex justify-center"
         >
-          <a
-            href="/services"
-            className="inline-flex h-12 items-center justify-center rounded-full bg-[#0F9E99] px-8 text-sm font-semibold tracking-wide text-white transition duration-300 hover:bg-[#0d8a85] shadow-lg shadow-[#0F9E99]/25"
+          <Link
+            to="/services"
+            className="inline-flex h-12 items-center justify-center rounded-full bg-[#0F9E99] px-8 text-sm font-semibold tracking-wide text-white transition duration-300 hover:bg-[#0d8a85] shadow-lg shadow-[#0F9E99]/25 hover:-translate-y-1 active:scale-95"
           >
             View Detailed Services
-          </a>
+          </Link>
         </motion.div>
       </div>
     </section>
