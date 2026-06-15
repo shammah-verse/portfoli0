@@ -1,6 +1,5 @@
-import { useState } from 'react'
-import { Link as ScrollLink } from 'react-scroll'
-import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom'
+import { useState, useEffect } from 'react'
+import { Link as RouterLink, useLocation } from 'react-router-dom'
 import { cn } from '../../lib/utils'
 
 interface NavLinkProps {
@@ -14,18 +13,33 @@ interface NavLinkProps {
 export const NavLink = ({ to, label, isActive = false, onClick, className }: NavLinkProps) => {
   const [isHovered, setIsHovered] = useState(false)
   const location = useLocation()
-  const navigate = useNavigate()
-  const isHome = location.pathname === '/'
 
-  const isRouterLink = to.startsWith('/')
-  
-  const handleAnchorClick = () => {
-    if (!isHome) {
-      navigate('/' + (to ? `#${to}` : ''))
-      if (onClick) onClick()
+  // To support scrolling to hash after a route transition
+  useEffect(() => {
+    if (location.hash) {
+      const id = location.hash.replace('#', '')
+      const element = document.getElementById(id) || document.getElementsByName(id)[0]
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' })
+      }
     } else {
-      if (onClick) onClick()
+      window.scrollTo({ top: 0, behavior: 'smooth' })
     }
+  }, [location])
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // If we are already on the current page and clicking an anchor, scroll smoothly
+    if (to.startsWith('/#') && location.pathname === '/') {
+      const id = to.replace('/#', '')
+      const element = document.getElementById(id) || document.getElementsByName(id)[0]
+      if (element) {
+        e.preventDefault()
+        element.scrollIntoView({ behavior: 'smooth' })
+        // Update URL without jump
+        window.history.pushState(null, '', `/#${id}`)
+      }
+    }
+    if (onClick) onClick()
   }
 
   const commonClasses = cn(
@@ -51,36 +65,17 @@ export const NavLink = ({ to, label, isActive = false, onClick, className }: Nav
     />
   )
 
-  if (isRouterLink) {
-    return (
-      <RouterLink
-        to={to}
-        className={commonClasses}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        onClick={onClick}
-      >
-        {label}
-        {underline}
-      </RouterLink>
-    )
-  }
-
   return (
-    <ScrollLink
+    <RouterLink
       to={to}
-      spy
-      smooth
-      offset={-80}
-      duration={600}
-      onSetActive={() => {}}
       className={commonClasses}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      onClick={handleAnchorClick}
+      onClick={handleClick}
     >
       {label}
       {underline}
-    </ScrollLink>
+    </RouterLink>
   )
 }
+

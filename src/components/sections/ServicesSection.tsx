@@ -84,6 +84,19 @@ export const ServicesSection = () => {
             </motion.div>
           ))}
         </div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-12 flex justify-center"
+        >
+          <a
+            href="/services"
+            className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-sm font-semibold tracking-wide text-white transition hover:bg-primary/90 dark:bg-white dark:text-primary dark:hover:bg-white/90"
+          >
+            View Detailed Services
+          </a>
+        </motion.div>
       </div>
     </section>
   )

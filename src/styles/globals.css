@@ -23,6 +23,7 @@ html {
 
 .section-padding {
   @apply py-12 sm:py-16 md:py-20;
+  scroll-margin-top: 80px;
 }
 
 .container-default {

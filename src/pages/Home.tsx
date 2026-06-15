@@ -1,4 +1,3 @@
-import { Element } from 'react-scroll'
 import { HeroSection } from '../components/sections/HeroSection'
 import { AboutSection } from '../components/sections/AboutSection'
 import { ServicesSection } from '../components/sections/ServicesSection'
@@ -9,24 +8,12 @@ import { TestimonialsSection } from '../components/sections/TestimonialsSection'
 export const Home = () => {
   return (
     <>
-      <Element name="home">
-        <HeroSection />
-      </Element>
-      <Element name="about">
-        <AboutSection />
-      </Element>
-      <Element name="services">
-        <ServicesSection />
-      </Element>
-      <Element name="portfolio">
-        <PortfolioSection />
-      </Element>
-      <Element name="testimonials">
-        <TestimonialsSection />
-      </Element>
-      <Element name="contact">
-        <ContactSection />
-      </Element>
+      <HeroSection />
+      <AboutSection />
+      <ServicesSection />
+      <PortfolioSection />
+      <TestimonialsSection />
+      <ContactSection />
     </>
   )
 }

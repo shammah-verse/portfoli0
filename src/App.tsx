@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
 import { Home } from './pages/Home'
+import { ServicesPage } from './pages/Services'
 import { Blog } from './pages/Blog'
 import { BlogPost } from './pages/BlogPost'
 
@@ -13,6 +14,7 @@ const App = () => {
         <main className="relative w-full overflow-x-hidden">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/services" element={<ServicesPage />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:id" element={<BlogPost />} />
           </Routes>

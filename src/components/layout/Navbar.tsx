@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { animateScroll as scroll, scroller } from 'react-scroll'
+
 import { motion, AnimatePresence } from 'framer-motion'
 import { Instagram, Linkedin, Menu, Moon, Sun, MessageCircle, X } from 'lucide-react'
 import { navigationItems } from '../../data/navigation'
@@ -38,10 +38,10 @@ export const Navbar = () => {
             if (window.location.pathname !== '/') {
               window.location.href = '/'
             } else {
-              scroll.scrollToTop()
+              window.scrollTo({ top: 0, behavior: 'smooth' })
             }
           }}
-          className="text-lg font-logo font-semibold tracking-widest flex-shrink-0 text-primary dark:text-white transition-colors duration-500 lowercase"
+          className="text-3xl font-logo font-bold tracking-widest flex-shrink-0 text-primary dark:text-white transition-colors duration-500 lowercase animate-bounce"
         >
           mathu
         </button>
@@ -94,11 +94,10 @@ export const Navbar = () => {
               if (window.location.pathname !== '/') {
                 window.location.href = '/#contact'
               } else {
-                scroller.scrollTo('contact', {
-                  smooth: true,
-                  offset: -80,
-                  duration: 600,
-                })
+                const element = document.getElementById('contact')
+                if (element) {
+                  element.scrollIntoView({ behavior: 'smooth' })
+                }
               }
             }}
           >
@@ -148,11 +147,10 @@ export const Navbar = () => {
                   if (window.location.pathname !== '/') {
                     window.location.href = '/#contact'
                   } else {
-                    scroller.scrollTo('contact', {
-                      smooth: true,
-                      offset: -70,
-                      duration: 600,
-                    })
+                    const element = document.getElementById('contact')
+                    if (element) {
+                      element.scrollIntoView({ behavior: 'smooth' })
+                    }
                   }
                   handleNavClick()
                 }}
