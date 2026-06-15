@@ -1,6 +1,6 @@
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Calendar, Tag } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { caseStudies } from '../data/blog'
 import { SEO } from '../components/seo/SEO'
 
@@ -25,7 +25,7 @@ export const BlogPost = () => {
     <article className="bg-background dark:bg-slate-950 min-h-screen pt-32 pb-24">
       <SEO 
         title={`${post.title} | Technical Case Study`} 
-        description={post.excerpt} 
+        description={post.problemStatement} 
         type="article"
         url={`https://mathu.portfolio.com/blog/${post.id}`} 
       />
