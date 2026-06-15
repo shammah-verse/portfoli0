@@ -5,10 +5,13 @@ import { Home } from './pages/Home'
 import { ServicesPage } from './pages/Services'
 import { Blog } from './pages/Blog'
 import { BlogPost } from './pages/BlogPost'
+import { ScrollToTop } from './components/layout/ScrollToTop'
+import { FloatingWhatsApp } from './components/ui/FloatingWhatsApp'
 
 const App = () => {
   return (
     <Router>
+      <ScrollToTop />
       <div className="relative min-h-screen bg-background text-primary transition-colors duration-500 dark:bg-slate-950 dark:text-white overflow-x-hidden">
         <Navbar />
         <main className="relative w-full overflow-x-hidden">
@@ -20,6 +23,7 @@ const App = () => {
           </Routes>
         </main>
         <Footer />
+        <FloatingWhatsApp />
       </div>
     </Router>
   )

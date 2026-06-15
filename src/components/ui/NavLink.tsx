@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Link as RouterLink, useLocation } from 'react-router-dom'
 import { cn } from '../../lib/utils'
 
@@ -14,18 +14,7 @@ export const NavLink = ({ to, label, isActive = false, onClick, className }: Nav
   const [isHovered, setIsHovered] = useState(false)
   const location = useLocation()
 
-  // To support scrolling to hash after a route transition
-  useEffect(() => {
-    if (location.hash) {
-      const id = location.hash.replace('#', '')
-      const element = document.getElementById(id) || document.getElementsByName(id)[0]
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' })
-      }
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    }
-  }, [location])
+
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     // If we are already on the current page and clicking an anchor, scroll smoothly
