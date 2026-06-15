@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { personalInfo } from '../../data/personalInfo'
+import profileImage from '../../assets/16.jpg'
 
 const cvPath = new URL('../../assets/cv/MathuCV.pdf', import.meta.url).href
 
@@ -81,7 +82,11 @@ export const AboutSection = () => {
           className="relative"
         >
           <div className="relative overflow-hidden rounded-[32px] bg-white shadow-xl shadow-slate-900/10 dark:bg-slate-900 dark:shadow-black/40">
-            
+            <img 
+              src={profileImage}
+              alt="Professional portrait"
+              className="w-full h-full object-cover aspect-[3/4]"
+            />
           </div>
           <div className="absolute -bottom-8 left-1/2 w-[85%] -translate-x-1/2 rounded-3xl bg-white p-6 shadow-xl shadow-slate-900/10 dark:bg-slate-900 dark:shadow-black/30">
             <p className="text-sm font-semibold text-primary dark:text-white">

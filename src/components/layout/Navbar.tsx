@@ -41,9 +41,9 @@ export const Navbar = () => {
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }
           }}
-          className="text-3xl font-logo font-bold tracking-widest flex-shrink-0 text-primary dark:text-white transition-colors duration-500 lowercase animate-bounce"
+          className="text-3xl font-logo font-bold tracking-widest flex-shrink-0 text-primary dark:text-white transition-colors duration-500 animate-bounce"
         >
-          mathu
+          maThu
         </button>
         <nav className="hidden items-center gap-3 xl:gap-5 lg:flex ml-auto mr-8">
           {navigationItems.map((item) => (
@@ -136,7 +136,7 @@ export const Navbar = () => {
                   <NavLink
                     to={item.to}
                     label={item.label}
-                    className="block text-lg font-medium tracking-wide lowercase"
+                    className="block text-lg font-medium tracking-wide capitalize"
                     onClick={handleNavClick}
                   />
                 </motion.div>

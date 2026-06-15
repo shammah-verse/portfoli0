@@ -43,7 +43,7 @@ export const NavLink = ({ to, label, isActive = false, onClick, className }: Nav
   }
 
   const commonClasses = cn(
-    'relative cursor-pointer text-sm font-medium lowercase tracking-[0.2em] transition-colors duration-200',
+    'relative cursor-pointer text-sm font-medium capitalize tracking-[0.2em] transition-colors duration-200',
     'text-inherit hover:text-[#0F9E99]',
     className,
   )
