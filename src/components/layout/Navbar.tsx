@@ -31,7 +31,7 @@ export const Navbar = () => {
         'w-full overflow-x-hidden',
       )}
     >
-      <div className="container-default relative flex items-center justify-between py-3 sm:py-4 w-full max-w-full">
+      <div className="container-default flex items-center justify-between py-3 sm:py-4 w-full max-w-full gap-4 xl:gap-8">
         <button
           type="button"
           onClick={() => {
@@ -45,7 +45,7 @@ export const Navbar = () => {
         >
           maThu
         </button>
-        <nav className="hidden items-center justify-center gap-3 xl:gap-5 lg:flex absolute left-1/2 -translate-x-1/2">
+        <nav className="hidden items-center justify-center gap-3 xl:gap-5 lg:flex flex-1">
           {navigationItems.map((item) => (
             <NavLink key={item.to} to={item.to} label={item.label} />
           ))}
