@@ -1,21 +1,13 @@
 import { useEffect, useState, useRef } from 'react'
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { Link } from 'react-scroll'
-import { ArrowUpRight, Sparkles, Star, Wand2, Orbit } from 'lucide-react'
 import { personalInfo } from '../../data/personalInfo'
-import { cn } from '../../lib/utils'
 import { Button } from '../ui/Button'
 import { HeroAnimation } from '../ui/HeroAnimation'
 
 const animatedWords = ['Engagement', 'Excellence', 'Success', 'Growth', 'Conversion', 'Innovation']
 
-const doodles = [
-  { Icon: Sparkles, className: 'hidden sm:block top-16 left-[12%]', delay: 0 },
-  { Icon: Star, className: 'hidden sm:block top-24 right-[10%]', delay: 1.2 },
-  { Icon: Wand2, className: 'bottom-24 left-[18%] hidden sm:block md:left-[22%]', delay: 2.1 },
-  { Icon: ArrowUpRight, className: 'bottom-28 right-[15%] hidden sm:block', delay: 1.7 },
-  { Icon: Orbit, className: 'top-1/2 left-10 hidden md:block', delay: 0.8 },
-]
+
 
 export const HeroSection = () => {
   const [wordIndex, setWordIndex] = useState(0)
@@ -25,6 +17,8 @@ export const HeroSection = () => {
     offset: ['start start', 'end start'],
   })
   const videoY = useTransform(scrollYProgress, [0, 1], [0, 150])
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, 120])
+  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0])
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -82,7 +76,10 @@ export const HeroSection = () => {
       </div>
       {/* SVG Animation with Parallax */}
       <HeroAnimation containerRef={sectionRef} />
-      <div className="container-default relative z-[2] flex flex-col items-center justify-center gap-8 py-24 pt-32 text-center sm:py-28 sm:pt-40 md:py-32 md:pt-48">
+      <motion.div 
+        style={{ y: contentY, opacity }}
+        className="container-default relative z-[2] flex flex-col items-center justify-center gap-8 py-24 pt-32 text-center sm:py-28 sm:pt-40 md:py-32 md:pt-48"
+      >
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -131,28 +128,9 @@ export const HeroSection = () => {
             <span>{personalInfo.title}</span>
           </div>
         </motion.div>
-      </div>
+      </motion.div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/60 to-transparent dark:from-slate-950 dark:via-slate-900/60 sm:h-40" />
-      {doodles.map(({ Icon, className, delay }, index) => (
-        <motion.div
-          key={index}
-          className={cn(
-            'pointer-events-none absolute text-[#0F9E99]/70 dark:text-[#0F9E99]',
-            className,
-          )}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 0.9, y: 0 }}
-          transition={{ duration: 0.8, delay }}
-        >
-          <motion.div
-            className="rounded-full border border-current/20 p-2.5 backdrop-blur md:p-3"
-            animate={{ y: [0, -10, 0], rotate: [0, 3, 0] }}
-            transition={{ duration: 8 + delay, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <Icon size={24} />
-          </motion.div>
-        </motion.div>
-      ))}
+
     </section>
   )
 }
