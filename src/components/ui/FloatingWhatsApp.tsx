@@ -6,7 +6,7 @@ export const FloatingWhatsApp = () => {
       href="https://wa.me/254798480715?text=Hi%20Amos,%20I'd%20like%20to%20start%20a%20project!"
       target="_blank"
       rel="noreferrer"
-      className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:bg-[#20b858]"
+      className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#0F9E99] text-white shadow-lg shadow-[#0F9E99]/25 transition-transform hover:bg-[#0d8a85]"
       animate={{ y: [0, -10, 0] }}
       transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
       aria-label="Contact on WhatsApp"
