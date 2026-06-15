@@ -55,6 +55,7 @@ export const Navbar = () => {
         <div className="hidden items-center gap-4 lg:flex flex-1 justify-end">
           <Button
             variant="primary"
+            className="flex-shrink-0 whitespace-nowrap"
             onClick={() => {
               if (window.location.pathname !== '/') {
                 window.location.href = '/#contact'
@@ -73,7 +74,7 @@ export const Navbar = () => {
               href={personalInfo.whatsapp}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center h-8 w-8 rounded-full transition duration-200 hover:bg-[#0F9E99]/10 hover:text-[#0F9E99] text-secondary dark:text-white/60 dark:hover:text-[#0F9E99]"
+              className="inline-flex flex-shrink-0 items-center justify-center h-8 w-8 rounded-full transition duration-200 hover:bg-[#0F9E99]/10 hover:text-[#0F9E99] text-secondary dark:text-white/60 dark:hover:text-[#0F9E99]"
               aria-label="WhatsApp"
             >
               <MessageCircle size={16} />
@@ -82,7 +83,7 @@ export const Navbar = () => {
               href={personalInfo.instagram}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center h-8 w-8 rounded-full transition duration-200 hover:bg-[#0F9E99]/10 hover:text-[#0F9E99] text-secondary dark:text-white/60 dark:hover:text-[#0F9E99]"
+              className="inline-flex flex-shrink-0 items-center justify-center h-8 w-8 rounded-full transition duration-200 hover:bg-[#0F9E99]/10 hover:text-[#0F9E99] text-secondary dark:text-white/60 dark:hover:text-[#0F9E99]"
               aria-label="Instagram"
             >
               <Instagram size={16} />
@@ -91,7 +92,7 @@ export const Navbar = () => {
               href={personalInfo.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center h-8 w-8 rounded-full transition duration-200 hover:bg-[#0F9E99]/10 hover:text-[#0F9E99] text-secondary dark:text-white/60 dark:hover:text-[#0F9E99]"
+              className="inline-flex flex-shrink-0 items-center justify-center h-8 w-8 rounded-full transition duration-200 hover:bg-[#0F9E99]/10 hover:text-[#0F9E99] text-secondary dark:text-white/60 dark:hover:text-[#0F9E99]"
               aria-label="LinkedIn"
             >
               <Linkedin size={16} />
@@ -101,7 +102,7 @@ export const Navbar = () => {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-current/20 transition hover:border-[#0F9E99] hover:text-[#0F9E99]"
+            className="inline-flex flex-shrink-0 h-10 w-10 items-center justify-center rounded-full border border-current/20 transition hover:border-[#0F9E99] hover:text-[#0F9E99]"
           >
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
