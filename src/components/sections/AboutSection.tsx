@@ -47,7 +47,7 @@ export const AboutSection = () => {
             <a
               href={cvPath}
               download="MathuCV.pdf"
-              className="inline-flex items-center justify-center rounded-full border border-primary bg-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-transparent hover:text-primary dark:bg-white dark:text-primary dark:border-white dark:hover:bg-transparent dark:hover:text-white"
+              className="inline-flex items-center justify-center rounded-full border border-primary bg-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-transparent hover:text-primary"
             >
               Download Resume
             </a>
