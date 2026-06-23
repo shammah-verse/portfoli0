@@ -43,6 +43,7 @@ export const HeroSection = () => {
           loop
           muted
           playsInline
+          poster="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1920&auto=format&fit=crop"
           className="absolute inset-0 h-[120%] w-full object-cover"
           style={{ minHeight: '100vh' }}
         >

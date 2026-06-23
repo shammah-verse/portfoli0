@@ -23,7 +23,7 @@ export const milestonesData: Milestone[] = [
     date: '2007-03-01',
     region: 'Africa (Kenya)',
     impact: 'Kenya pioneered mobile money with M-Pesa, allowing millions without bank accounts to transfer money via SMS, revolutionizing financial inclusion globally.',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/M-PESA_LOGO-01.svg/512px-M-PESA_LOGO-01.svg.png',
+    imageUrl: 'https://images.unsplash.com/photo-1616077168712-fc6c788db4af?q=80&w=800&auto=format&fit=crop',
   },
   {
     id: 'm-3',
