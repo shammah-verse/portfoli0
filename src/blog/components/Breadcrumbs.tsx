@@ -1,6 +1,6 @@
 import { ChevronRight } from 'lucide-react'
 
-export type BlogSection = 'news' | 'milestones' | 'engineering'
+export type BlogSection = 'case-studies' | 'news' | 'milestones' | 'engineering'
 
 interface BreadcrumbsProps {
   currentSection: BlogSection
@@ -9,9 +9,10 @@ interface BreadcrumbsProps {
 
 export const Breadcrumbs = ({ currentSection, onSectionChange }: BreadcrumbsProps) => {
   const sections: { id: BlogSection; label: string }[] = [
+    { id: 'case-studies', label: 'Case Studies' },
+    { id: 'engineering', label: 'Engineering Blogs' },
     { id: 'news', label: 'Tech News' },
     { id: 'milestones', label: 'Tech Milestones' },
-    { id: 'engineering', label: 'My Engineering Blogs' },
   ]
 
   return (
