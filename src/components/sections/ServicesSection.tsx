@@ -29,9 +29,9 @@ const services = [
   },
   {
     icon: Search,
-    title: 'SEO & Analytics',
+    title: 'SEO, GEO & Analytics',
     description:
-      'Search engine optimization and analytics integration to improve visibility and track meaningful metrics.',
+      'Search engine optimization, geo-targeting, and analytics integration to improve visibility and track meaningful metrics.',
   },
   {
     icon: BarChart3,

@@ -1,6 +1,6 @@
 export const personalInfo = {
   name: 'Shammah Mathu',
-  title: 'Junior Backend-End Engineer',
+  title: 'Backend Engineer',
   headline: 'Building high-performance digital experiences that convert.',
   subHeadline: 'Partnering with visionary brands to build elevated digital products.',
   bio: `I build custom full-stack platforms engineered for scale, combining modern front-end technologies with robust Java (Spring Boot) backends to create systems that convert, perform, and grow with your business.`,
