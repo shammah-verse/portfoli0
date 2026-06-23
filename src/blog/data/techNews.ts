@@ -7,6 +7,7 @@ export interface TechNewsItem {
   sourceUrl: string
   sourceIcon?: string
   category: string
+  imageUrl: string
 }
 
 export const techNewsData: TechNewsItem[] = [
@@ -18,6 +19,7 @@ export const techNewsData: TechNewsItem[] = [
     sourceName: 'TechCrunch',
     sourceUrl: 'https://techcrunch.com',
     category: 'AI',
+    imageUrl: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop'
   },
   {
     id: 'news-2',
@@ -27,6 +29,7 @@ export const techNewsData: TechNewsItem[] = [
     sourceName: 'Vercel Blog',
     sourceUrl: 'https://vercel.com/blog',
     category: 'Cloud',
+    imageUrl: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop'
   },
   {
     id: 'news-3',
@@ -36,5 +39,6 @@ export const techNewsData: TechNewsItem[] = [
     sourceName: 'MIT Technology Review',
     sourceUrl: 'https://technologyreview.com',
     category: 'Quantum',
+    imageUrl: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=800&auto=format&fit=crop'
   }
 ]
