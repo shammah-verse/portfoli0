@@ -7,6 +7,7 @@ import { Blog } from './pages/Blog'
 import { BlogPost } from './pages/BlogPost'
 import { ScrollToTop } from './components/layout/ScrollToTop'
 import { FloatingWhatsApp } from './components/ui/FloatingWhatsApp'
+import { EngineeringBlogPost } from './blog/pages/EngineeringBlogPost'
 
 import { ServiceDetail } from './pages/ServiceDetail'
 
@@ -23,6 +24,7 @@ const App = () => {
             <Route path="/services/:id" element={<ServiceDetail />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:id" element={<BlogPost />} />
+            <Route path="/blog/engineering/:id" element={<EngineeringBlogPost />} />
           </Routes>
         </main>
         <Footer />

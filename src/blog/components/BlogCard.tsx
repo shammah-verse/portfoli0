@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import type { EngineeringBlog } from '../data/engineeringBlogs'
 import { Clock, ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 interface BlogCardProps {
   blog: EngineeringBlog
@@ -44,13 +45,13 @@ export const BlogCard = ({ blog, index }: BlogCardProps) => {
           </div>
         </div>
         
-        <a 
-          href={blog.url}
+        <Link 
+          to={blog.url}
           className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#0F9E99]/10 text-[#0F9E99] group-hover:bg-[#0F9E99] group-hover:text-white transition-all duration-300 shadow-sm"
           aria-label={`Read ${blog.title}`}
         >
           <ArrowRight className="w-5 h-5" />
-        </a>
+        </Link>
       </div>
     </motion.article>
   )
