@@ -11,6 +11,16 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'afyanest',
+    title: 'AfyaNest',
+    description:
+      "Finding specialized care shouldn't be a hassle. AfyaNest is a premium healthcare matchmaking platform connecting patients with top-tier, verified medical specialists. The platform streamlines the entire process—featuring role-based dashboards, secure document verification, direct patient-specialist messaging, and a tiered freemium job board model for healthcare professionals",
+    image: '/assets/afyanest.png',
+    technologies: ['React', 'Framer-Motion', 'Tailwind CSS', 'Supabase'],
+    liveUrl: 'https://afyanest.vercel.app',
+    featured: true,
+  },
+  {
     id: 'Tinkerbags',
     title: 'E-Commerce Experience Platform',
     description:
