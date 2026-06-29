@@ -21,18 +21,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: 'Tinkerbags',
-    title: 'E-Commerce Experience Platform',
-    description:
-      'A conversion-optimized storefront for a luxury retail brand featuring guided selling, personalized recommendations, and high-end goods.',
-    image:
-      'https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=1200&q=80',
-    technologies: ['Html', 'BootstrapCSS', 'Mpesa API'],
-    liveUrl: 'https://tinkerbags.vercel.app',
-    githubUrl: 'https://github.com/example/ecommerce',
-    featured: true,
-  },
-  {
     id: 'Startup Scanner',
     title: 'Events Solutions',
     description:
@@ -42,6 +30,18 @@ export const projects: Project[] = [
     technologies: ['React', 'Tailwind CSS', 'Springboot'],
     liveUrl: 'http://events-thika.vercel.app/',
     githubUrl: 'https://github.com/example/saas-dashboard',
+    featured: true,
+  },
+  {
+    id: 'Tinkerbags',
+    title: 'E-Commerce Experience Platform',
+    description:
+      'A conversion-optimized storefront for a luxury retail brand featuring guided selling, personalized recommendations, and high-end goods.',
+    image:
+      'https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=1200&q=80',
+    technologies: ['Html', 'BootstrapCSS', 'Mpesa API'],
+    liveUrl: 'https://tinkerbags.vercel.app',
+    githubUrl: 'https://github.com/example/ecommerce',
     featured: false,
   },
   {
