@@ -25,8 +25,7 @@ export const projects: Project[] = [
     title: 'Events Solutions',
     description:
       "Planning an event shouldn't be overwhelming. Events Solutions is a comprehensive full-stack marketplace that bridges the gap between event organizers and premium vendors. The platform seamlessly handles the entire event lifecycle—offering intuitive vendor discovery, real-time availability tracking, secure booking and payment gateways, and a collaborative dashboard to manage logistics from concept to execution.",
-    image:
-      'https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/events_solutions.png',
     technologies: ['React', 'Tailwind CSS', 'Springboot'],
     liveUrl: 'http://events-thika.vercel.app/',
     githubUrl: 'https://github.com/example/saas-dashboard',
