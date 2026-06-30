@@ -32,15 +32,13 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: 'Tinkerbags',
-    title: 'E-Commerce Experience Platform',
+    id: 'gofoods',
+    title: 'GoFoods',
     description:
-      'Tinkerbags lets luxury retail brands deploy conversion-optimized storefronts thus helping them offer guided selling and personalized recommendations for high-end goods.',
-    image:
-      'https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=1200&q=80',
-    technologies: ['Html', 'BootstrapCSS', 'Mpesa API'],
-    liveUrl: 'https://tinkerbags.vercel.app',
-    githubUrl: 'https://github.com/example/ecommerce',
+      'GoFoods is a full-stack food discovery platform built to deliver a seamless experience for exploring, ordering, and managing artisan food products. The application combines a responsive React frontend with a secure, scalable Spring Boot backend, featuring JWT authentication, geospatial search, and cloud-native deployment. Designed with modern software engineering principles, GoFoods emphasizes performance, reliability, and an intuitive user experience across every interaction.',
+    image: '/assets/gofoods.png',
+    technologies: ['React', 'Spring Boot', 'Tailwind CSS'],
+    liveUrl: 'https://gofoods-eight.vercel.app/',
     featured: false,
   },
   {
