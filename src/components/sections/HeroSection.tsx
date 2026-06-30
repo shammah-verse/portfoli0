@@ -110,7 +110,7 @@ export const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="max-w-2xl text-lg text-secondary dark:text-white/70"
         >
-          At Binary Core Systems, we deliver cutting-edge software solutions that drive digital transformation, optimize operations, and accelerate growth for businesses of all sizes.
+          I deliver cutting-edge software solutions that drive digital transformation, optimize operations, and accelerate growth for businesses of all sizes. Let's turn your vision into a high-performance reality.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
