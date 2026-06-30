@@ -14,7 +14,7 @@ export const projects: Project[] = [
     id: 'afyanest',
     title: 'AfyaNest',
     description:
-      'AfyaNest lets patients instantly connect with top-tier, verified medical specialists thus helping them quickly secure specialized care and streamline their healthcare journey.',
+      "AfyaNest connects patients with trusted, verified medical specialists, making it easier to access quality healthcare when it matters most. Whether you're looking for a consultation, a second opinion, or specialized treatment, the platform simplifies the process of finding the right doctor, booking appointments, and receiving care with confidence.",
     image: '/assets/afyanest.png',
     technologies: ['React', 'Framer-Motion', 'Tailwind CSS', 'Supabase'],
     liveUrl: 'https://afyanest.vercel.app',
@@ -24,7 +24,7 @@ export const projects: Project[] = [
     id: 'Startup Scanner',
     title: 'Events Solutions',
     description:
-      'Events Solutions lets event organizers seamlessly discover, book, and collaborate with premium vendors thus helping them efficiently manage event logistics from concept to execution.',
+      "Event Solutions bridges the gap between clients, event planners, and trusted vendors by bringing everyone together on one platform. From intimate gatherings to large-scale celebrations, it streamlines planning, vendor discovery, bookings, and collaboration, ensuring every event is organized efficiently and delivered exactly as envisioned.",
     image: '/assets/events_solutions.png',
     technologies: ['React', 'Tailwind CSS', 'Springboot'],
     liveUrl: 'http://events-thika.vercel.app/',
@@ -47,7 +47,7 @@ export const projects: Project[] = [
     id: 'printopia',
     title: 'Printopia',
     description:
-      'Printopia lets discerning collectors seamlessly purchase artwork from visionary artists thus helping creators monetize their work through a bespoke commissions portal and a luxurious shopping experience.',
+      "Printopia is a curated marketplace where art enthusiasts can discover and purchase original works from talented artists while supporting independent creativity. The platform also empowers creators with a dedicated commissions portal, enabling them to showcase their portfolios, accept custom requests, and build a sustainable business around their craft.",
     image: '/assets/printopia.png',
     technologies: ['React', 'Vite'],
     liveUrl: 'https://printopia-mu.vercel.app/',
