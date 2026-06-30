@@ -14,7 +14,7 @@ export const projects: Project[] = [
     id: 'afyanest',
     title: 'AfyaNest',
     description:
-      "Finding specialized care shouldn't be a hassle. AfyaNest is a premium healthcare matchmaking platform connecting patients with top-tier, verified medical specialists. The platform streamlines the entire process—featuring role-based dashboards, secure document verification, direct patient-specialist messaging, and a tiered freemium job board model for healthcare professionals",
+      'AfyaNest lets patients instantly connect with top-tier, verified medical specialists thus helping them quickly secure specialized care and streamline their healthcare journey.',
     image: '/assets/afyanest.png',
     technologies: ['React', 'Framer-Motion', 'Tailwind CSS', 'Supabase'],
     liveUrl: 'https://afyanest.vercel.app',
@@ -24,7 +24,7 @@ export const projects: Project[] = [
     id: 'Startup Scanner',
     title: 'Events Solutions',
     description:
-      "Planning an event shouldn't be overwhelming. Events Solutions is a comprehensive full-stack marketplace that bridges the gap between event organizers and premium vendors. The platform seamlessly handles the entire event lifecycle—offering intuitive vendor discovery, real-time availability tracking, secure booking and payment gateways, and a collaborative dashboard to manage logistics from concept to execution.",
+      'Events Solutions lets event organizers seamlessly discover, book, and collaborate with premium vendors thus helping them efficiently manage event logistics from concept to execution.',
     image: '/assets/events_solutions.png',
     technologies: ['React', 'Tailwind CSS', 'Springboot'],
     liveUrl: 'http://events-thika.vercel.app/',
@@ -35,7 +35,7 @@ export const projects: Project[] = [
     id: 'Tinkerbags',
     title: 'E-Commerce Experience Platform',
     description:
-      'A conversion-optimized storefront for a luxury retail brand featuring guided selling, personalized recommendations, and high-end goods.',
+      'Tinkerbags lets luxury retail brands deploy conversion-optimized storefronts thus helping them offer guided selling and personalized recommendations for high-end goods.',
     image:
       'https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=1200&q=80',
     technologies: ['Html', 'BootstrapCSS', 'Mpesa API'],
@@ -47,7 +47,7 @@ export const projects: Project[] = [
     id: 'printopia',
     title: 'Printopia',
     description:
-      'A fine art e-commerce platform bridging the gap between visionary artists and discerning collectors. Built with React and Vite, Printopia strips away generic retail templates in favor of a luxurious dark-mode UI, glassmorphism aesthetics, and fluid micro-animations. Features include a bespoke commissions portal, global state management for seamless checkout, and a secure admin dashboard with live sales visualizations.',
+      'Printopia lets discerning collectors seamlessly purchase artwork from visionary artists thus helping creators monetize their work through a bespoke commissions portal and a luxurious shopping experience.',
     image: '/assets/printopia.png',
     technologies: ['React', 'Vite'],
     liveUrl: 'https://printopia-mu.vercel.app/',
@@ -57,7 +57,7 @@ export const projects: Project[] = [
     id: 'Tinkerbags-2',
     title: 'E-Commerce Experience Platform',
     description:
-      'A conversion-optimized storefront for a luxury retail brand featuring guided selling, personalized recommendations, and high-end goods.',
+      'Tinkerbags lets luxury retail brands deploy conversion-optimized storefronts thus helping them offer guided selling and personalized recommendations for high-end goods.',
     image:
       'https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=1200&q=80',
     technologies: ['Html', 'BootstrapCSS', 'Mpesa API'],
@@ -81,7 +81,7 @@ export const projects: Project[] = [
     id: 'Foodmart-2',
     title: 'Urban Bite',
     description:
-      'BiteFlow is a modern food ordering app that lets users discover restaurants, place orders, and track deliveries in real time, all through a fast, clean, and user-friendly interface.',
+      'BiteFlow lets users instantly discover restaurants and place food orders thus helping them track deliveries in real time through a fast, clean, and user-friendly interface.',
     image:
       'https://images.unsplash.com/photo-1523475472560-d2df97ec485c?auto=format&fit=crop&w=1200&q=80',
     technologies: ['Html', 'CSS', 'Javascript'],
