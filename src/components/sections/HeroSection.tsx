@@ -110,7 +110,7 @@ export const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="max-w-2xl text-lg text-secondary dark:text-white/70"
         >
-          I create custom web platforms engineered for growth—where design, performance, and business strategy align to maximize conversions and revenue.
+          At Binary Core Systems, we deliver cutting-edge software solutions that drive digital transformation, optimize operations, and accelerate growth for businesses of all sizes.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 30 }}

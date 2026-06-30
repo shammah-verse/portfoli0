@@ -29,7 +29,7 @@ export const PortfolioSection = () => {
             Recent collaborations and elevated digital experiences.
           </h2>
           <p className="mt-4 text-lg text-secondary dark:text-white/70">
-            A selection of premium engagements across e-commerce, SaaS, and product innovation.
+            A selection of my personal portfolio projects spanning e-commerce, SaaS, and product innovation.
             Each project is crafted with meticulous attention to detail and measurable outcomes.
           </p>
         </div>
