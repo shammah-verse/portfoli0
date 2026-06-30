@@ -82,8 +82,8 @@ export const ContactForm = () => {
         <input
           id="email"
           type="email"
-          placeholder="you@company.com"
-          className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-primary shadow-sm outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20 dark:border-white/10 dark:bg-slate-800 dark:text-white"
+          placeholder="you@gmail.com"
+          className="font-mono mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-primary shadow-sm outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20 dark:border-white/10 dark:bg-slate-800 dark:text-white"
           {...register('email', {
             required: 'Email helps me get in touch with you.',
             pattern: {
