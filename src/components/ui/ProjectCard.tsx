@@ -16,12 +16,12 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
       transition={{ duration: 0.6, delay: index * 0.04, ease: 'easeOut' }}
       className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-slate-200/60 bg-white shadow-lg shadow-slate-900/5 transition hover:-translate-y-2 hover:shadow-xl dark:border-white/5 dark:bg-slate-900 dark:shadow-black/30"
     >
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className="relative aspect-video overflow-hidden">
         <img
           src={project.image}
           alt={project.title}
           loading="lazy"
-          className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+          className="h-full w-full object-cover object-top origin-top transition duration-700 group-hover:scale-105"
         />
       </div>
       <div className="flex flex-1 flex-col gap-4 p-6">
