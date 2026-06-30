@@ -48,8 +48,7 @@ export const projects: Project[] = [
     title: 'Printopia',
     description:
       'A fine art e-commerce platform bridging the gap between visionary artists and discerning collectors. Built with React and Vite, Printopia strips away generic retail templates in favor of a luxurious dark-mode UI, glassmorphism aesthetics, and fluid micro-animations. Features include a bespoke commissions portal, global state management for seamless checkout, and a secure admin dashboard with live sales visualizations.',
-    image:
-      'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/printopia.png',
     technologies: ['React', 'Vite'],
     liveUrl: 'https://printopia-mu.vercel.app/',
     featured: false,
