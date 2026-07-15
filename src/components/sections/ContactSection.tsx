@@ -24,10 +24,10 @@ export const ContactSection = () => {
         >
           <div>
               <span className="text-sm font-semibold uppercase tracking-[0.4em] text-secondary dark:text-white/60 block mb-4">
-                Let's Build Something Exceptional Together.
+                Contact
               </span>
             <h2 className="mt-5 text-3xl font-heading text-primary dark:text-white sm:text-4xl">
-              Let's design a premium experience together.
+              Let's Build Something Exceptional Together.
             </h2>
             <p className="mt-4 text-lg text-secondary dark:text-white/70">
               Share your goals, timeline, and aspirations. Expect a tailored response within 24
