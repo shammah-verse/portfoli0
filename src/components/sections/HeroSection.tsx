@@ -38,19 +38,6 @@ export const HeroSection = () => {
         style={{ y: videoY }}
         className="absolute inset-0 z-0 overflow-hidden"
       >
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 h-[120%] w-full object-cover"
-          style={{ minHeight: '100vh' }}
-        >
-          <source
-            src="https://videos.pexels.com/video-files/3045163/3045163-hd_1920_1080_30fps.mp4"
-            type="video/mp4"
-          />
-        </video>
         <div className="absolute inset-0 bg-hero-gradient dark:bg-hero-gradient-dark mix-blend-overlay opacity-60" />
       </motion.div>
       <div className="absolute inset-0 z-[1] opacity-70 mix-blend-multiply dark:opacity-80">
