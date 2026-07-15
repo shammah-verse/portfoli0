@@ -22,28 +22,32 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'sentinel',
     title: 'Sentinel',
-    hook: 'A high-performance security monitoring system processing 10k+ events/sec.',
+    hook: 'Rethinking Community Moderation as a Threat-Detection Problem',
     heroImage: '/assets/sentinel.png',
     dates: 'Jan 2024 - Mar 2024',
-    techStack: ['React', 'Spring Boot', 'Apache Kafka', 'Elasticsearch'],
-    problemStatement: 'The client needed a robust security monitoring system capable of processing high-volume event logs in real-time to detect anomalous behavior and potential intrusions across distributed microservices.',
-    technicalArchitecture: 'Built on a scalable event-driven architecture using Apache Kafka for log ingestion, Spring Boot for the core processing engine, and React for the real-time security dashboard. Data is persisted in Elasticsearch for fast querying.',
+    techStack: ['Devvit', 'Google Gemini', 'Google Safe Browsing API', 'Asynchronous Queue Architecture', 'TypeScript'],
+    problemStatement: 'Online communities live and die by trust. A single wave of coordinated spam, a crypto scam disguised in polite language, or a sudden pile-on can overwhelm a volunteer moderation team in minutes. Sentinel was built to change the dynamic — shifting moderation from a reactive, keyword-driven chore into a proactive, intelligence-driven system that catches threats before they escalate. Traditional moderation tooling was built for a simpler threat landscape. It works well against obvious spam, but it struggles against polite scams, manufactured urgency, and disposable identities. By the time a human moderator notices a pattern, the damage is often already done.',
+    technicalArchitecture: 'Sentinel treats moderation less like content filtering and more like a cybersecurity threat-detection pipeline. Rather than relying on any single signal, it evaluates every event across three independent dimensions and aggregates them into one actionable score: Semantic intent, User trust, and Link reputation.\n\nThreat Evaluation Pipeline:\nReddit Infrastructure\n│\n▼\nSentinel Intake ─────── Velocity & Event Triggers\n│\n▼\nGemini Analysis ─────── Semantic Toxicity & Fraud Intent\n│\n▼\nTrust Signals ─────── Account Age & Karma Multipliers\n│\n▼\nLink Reputation ─────── Safe Browsing & Domain Checks\n│\n▼\nThreat Aggregation ───── Weighted Risk Algorithm\n│\n▼\nEscalation ────── SAFE · WATCH · ELEVATING · CRITICAL\n│\n▼\nModerator Dashboard ──── Live Devvit Custom Post UI\n\nEach event flows through this pipeline asynchronously, so analysis never adds latency to the platform experience.',
     steps: [
       {
-        title: 'Phase 1: Kafka Log Ingestion Pipeline',
-        description: 'We started by establishing a distributed Kafka cluster to handle the massive influx of event logs from over 50 microservices. This decoupled the ingestion from the processing layer.'
+        title: 'AI-powered semantic analysis',
+        description: 'Sentinel uses Google Gemini to read for sarcasm, dog-whistles, and gradually escalating hostility — the kind of nuance that plain regex simply cannot parse.'
       },
       {
-        title: 'Phase 2: Real-time Rule Engine',
-        description: 'Implemented a custom Spring Boot rules engine that consumes Kafka streams and applies security analyst-defined detection parameters dynamically.'
+        title: 'Purpose-built fraud detection',
+        description: 'Beyond generic toxicity, Sentinel runs heuristics specifically tuned for financial abuse: crypto rug-pulls, drop-shipping spam, affiliate abuse, fake giveaways, and funneling attempts toward external platforms.'
       },
       {
-        title: 'Phase 3: React Dashboard & Visualization',
-        description: 'Built a dark-themed, high-performance React dashboard utilizing WebSocket connections for live threat visualization and charting without browser lag.'
+        title: 'Dynamic trust scoring',
+        description: 'Account age and karma feed a multiplier system that automatically raises scrutiny on low-trust and brand-new accounts, making it significantly harder for bot networks to blend in through sheer volume.'
+      },
+      {
+        title: 'Link reputation engine & Escalation',
+        description: 'URLs are extracted and checked against curated blacklists and Google Safe Browsing. Every event resolves into one of four states — SAFE, WATCH, ELEVATING, CRITICAL — giving moderators a triaged queue.'
       }
     ],
-    keyEngineeringDecisions: 'Chose Kafka over traditional message queues to handle sudden spikes in log volume without backpressure. Implemented a custom rules engine in Java to allow security analysts to define detection parameters dynamically.',
-    outcomes: 'Reduced median threat detection time from 45 minutes to under 2 seconds. Successfully processes over 10,000 events per second with 99.99% uptime.'
+    keyEngineeringDecisions: 'Sentinel\'s core insight is that tone alone is a weak signal. A well-worded pitch can be more dangerous than a rude comment. By weighting fraud and zero-trust indicators above politeness or surface-level toxicity, Sentinel closes the exact gap that sophisticated social engineering is designed to exploit — while giving moderators a defensible, explainable trail for every action it recommends.',
+    outcomes: 'The result is a system that doesn\'t just detect what communities have already learned to filter for — it anticipates the tactics that are built specifically to evade that filtering.'
   },
   {
     id: 'afyanest',
@@ -51,8 +55,8 @@ export const caseStudies: CaseStudy[] = [
     hook: 'Unifying patient care through a HIPAA-compliant telemedicine platform.',
     heroImage: '/assets/afyanest.png',
     dates: 'Aug 2023 - Dec 2023',
-    techStack: ['React', 'WebRTC', 'Spring Boot', 'PostgreSQL'],
-    problemStatement: 'Healthcare providers lacked a unified platform to manage patient records, appointments, and telemedicine sessions, leading to fragmented patient care and administrative inefficiencies.',
+    techStack: ['React', 'Framer Motion', 'Tailwind CSS', 'Supabase'],
+    problemStatement: 'AfyaNest connects patients with trusted, verified medical specialists, making it easy to find the right doctor, book appointments, and access quality healthcare with confidence.',
     technicalArchitecture: 'A HIPAA-compliant monolithic architecture transitioning to microservices. The backend is powered by Spring Boot and PostgreSQL, with a React frontend utilizing WebRTC for secure video consultations.',
     steps: [
       {
@@ -72,39 +76,13 @@ export const caseStudies: CaseStudy[] = [
     outcomes: 'Onboarded 50+ clinics within the first six months. Improved patient no-show rates by 30% through automated SMS reminders and integrated telemedicine options.'
   },
   {
-    id: 'trustindex',
-    title: 'TrustIndex',
-    hook: 'Decentralized verification engine fighting e-commerce review fraud.',
-    heroImage: '/assets/trustindex.png',
-    dates: 'Apr 2023 - Jul 2023',
-    techStack: ['React', 'Node.js', 'Python', 'Redis'],
-    problemStatement: 'E-commerce platforms struggled with fraudulent reviews. The goal was to build a decentralized verification system that ensures product reviews are tied to verified purchases.',
-    technicalArchitecture: 'Utilizes a lightweight Node.js/Express API gateway aggregating data from a Python-based NLP sentiment analysis service. The frontend is built with React and Tailwind CSS for seamless integration into existing merchant sites.',
-    steps: [
-      {
-        title: 'Phase 1: NLP Bot Detection',
-        description: 'Trained a Python machine learning model using vast datasets of known bot reviews to identify fraudulent patterns and sentiment anomalies.'
-      },
-      {
-        title: 'Phase 2: High-Speed Caching',
-        description: 'Implemented a Redis caching layer at the Node.js API gateway to serve verification badges instantly across thousands of merchant product pages.'
-      },
-      {
-        title: 'Phase 3: Merchant Dashboard',
-        description: 'Built a sleek React dashboard for merchants to review flagged content, adjust trust thresholds, and view verification analytics.'
-      }
-    ],
-    keyEngineeringDecisions: 'Implemented a sophisticated caching layer using Redis to serve verification badges instantly without hitting the primary database. Used machine learning models to identify patterns indicative of bot-generated reviews.',
-    outcomes: 'Identified and filtered out over 200,000 fraudulent reviews across partner networks. Increased user trust metrics by 45% for participating merchants.'
-  },
-  {
     id: 'gofoods',
     title: 'GoFoods',
     hook: 'High-performance logistics platform for real-time food delivery tracking.',
     heroImage: '/assets/gofoods.png',
     dates: 'Nov 2022 - Mar 2023',
-    techStack: ['React', 'TypeScript', 'Go', 'PostGIS'],
-    problemStatement: 'A growing food delivery startup required a performant, scalable logistics platform to match orders with drivers optimally while providing real-time tracking to customers.',
+    techStack: ['React', 'Spring Boot', 'Tailwind CSS'],
+    problemStatement: 'GoFoods is a full-stack food discovery platform built with React and Spring Boot, featuring JWT authentication, geospatial search, secure APIs, and a responsive user experience for browsing and ordering artisan food products.',
     technicalArchitecture: 'A distributed system utilizing WebSockets for real-time location tracking. The matching engine is written in Go for raw performance, while the customer and restaurant portals use React and TypeScript.',
     steps: [
       {

@@ -87,7 +87,7 @@ export const HeroSection = () => {
           className="max-w-3xl space-y-4 px-2 sm:px-0 md:max-w-4xl"
         >
           <h1 className="text-3xl font-heading font-semibold leading-tight text-primary dark:text-white sm:text-5xl md:text-6xl">
-            <span className="block">Crafting Premium Systems That Drive</span>
+            <span className="block">Crafting Robust Systems That Drive</span>
             <span className="relative mt-3 inline-flex h-14 items-center justify-center overflow-hidden text-[#0F9E99] sm:mt-4 sm:h-16">
               <AnimatePresence mode="wait">
                 <motion.span
