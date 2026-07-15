@@ -26,7 +26,7 @@ export const PortfolioSection = () => {
             Portfolio
           </span>
           <h2 className="mt-5 text-3xl font-heading text-primary dark:text-white sm:text-4xl">
-            Recent collaborations and elevated digital experiences.
+            Recently completed projects.
           </h2>
           <p className="mt-4 text-lg text-secondary dark:text-white/70">
             A selection of my personal portfolio projects spanning e-commerce, SaaS, and product innovation.

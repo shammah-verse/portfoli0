@@ -10,8 +10,8 @@ export const Home = () => {
   return (
     <>
       <SEO 
-        title="Mathu | Senior Full-Stack Developer & Cloud Architect" 
-        description="Expert full-stack developer specializing in scalable web applications, React, modern system design, and comprehensive cloud architectures." 
+title="Mathu | Junior Backend Engineer"
+        description="Full-stack developer specializing in scalable web applications, React, modern system design, and comprehensive cloud architectures." 
         url="https://amosverse-portfolio.vercel.app/" 
       />
       <HeroSection />

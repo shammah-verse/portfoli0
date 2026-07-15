@@ -80,7 +80,7 @@ export const ContactSection = () => {
           <div className="rounded-3xl border border-dashed border-[#0F9E99]/30 bg-white/70 p-6 text-sm text-secondary dark:bg-slate-900/60 dark:text-white/70">
             <p>
               <span className="font-semibold text-primary dark:text-white">Project Fit:</span> Ideal
-              for premium web builds, product design systems, and high-impact redesigns seeking
+              for web development, product design systems, and high-impact redesigns seeking
               measurable business growth.
             </p>
           </div>

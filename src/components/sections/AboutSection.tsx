@@ -84,7 +84,7 @@ export const AboutSection = () => {
               Working with visionary founders
             </p>
             <p className="mt-2 text-sm text-secondary dark:text-white/60">
-              I help teams transform complex ideas into premium digital experiences that move
+              I help transform complex ideas into digital experiences that move
               businesses forward.
             </p>
           </div>

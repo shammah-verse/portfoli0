@@ -23,7 +23,7 @@ export const personalInfo = {
     { label: 'Instagram', url: 'https://www.instagram.com' },
     { label: 'WhatsApp', url: 'https://wa.me/+254 798-480-715' },
     { label: 'Dribbble', url: 'https://dribbble.com' },
-    { label: 'GitHub', url: 'https://github.com' },
+    { label: 'GitHub', url: 'https://github.com/Not-A-Phony' },
   ],
 }
 
