@@ -79,7 +79,7 @@ export const AboutSection = () => {
               className="w-full h-full object-cover aspect-[3/4]"
             />
           </div>
-          <div className="absolute -bottom-8 left-1/2 w-[85%] -translate-x-1/2 rounded-3xl bg-white p-6 shadow-xl shadow-slate-900/10 dark:bg-slate-900 dark:shadow-black/30">
+          <div className="absolute -top-8 left-1/2 w-[85%] -translate-x-1/2 rounded-3xl bg-white p-6 shadow-xl shadow-slate-900/10 dark:bg-slate-900 dark:shadow-black/30">
             <p className="text-sm font-semibold text-primary dark:text-white">
               Working with visionary founders
             </p>
