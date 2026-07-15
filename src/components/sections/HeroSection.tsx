@@ -110,7 +110,7 @@ export const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="max-w-2xl text-lg text-secondary dark:text-white/70"
         >
-          I deliver cutting-edge software solutions that drive digital transformation, optimize operations, and accelerate growth for businesses of all sizes. Let's turn your vision into a high-performance reality.
+          I engineer modern, scalable software that solves real business problems through clean architecture, reliable systems, and intuitive user experiences. Let's build something exceptional together.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 30 }}

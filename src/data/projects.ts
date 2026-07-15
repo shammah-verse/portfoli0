@@ -52,10 +52,10 @@ export const projects: Project[] = [
   },
   {
     id: 'medion-hardware',
-    title: 'Medion Hardware',
+    title: 'Medion Stores',
     description:
       'A multi-vendor marketplace that enables hardware stores and local service providers to sell products, manage inventory, receive online payments, and reach customers through a modern e-commerce platform powered by Spring Boot and React.',
-    image: '/assets/medion-hardware.png',
+    image: '/assets/medion-stores.png',
     technologies: [
       'React',
       'TypeScript',

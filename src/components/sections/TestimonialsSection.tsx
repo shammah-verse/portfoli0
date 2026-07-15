@@ -10,7 +10,7 @@ export const TestimonialsSection = () => {
             Testimonials
           </span>
           <h2 className="mt-5 text-3xl font-heading text-primary dark:text-white sm:text-4xl">
-            Trusted by forward-thinking teams around the globe.
+            Feedback from Clients
           </h2>
           <p className="mt-4 text-lg text-secondary dark:text-white/70">
             Hear how we translate ambitious digital goals into measurable outcomes and exceptional
@@ -29,6 +29,9 @@ export const TestimonialsSection = () => {
             >
               {/* Details at Top */}
               <div className="flex items-start gap-4 mb-4 flex-shrink-0">
+                {testimonial.image && (
+                  <img src={testimonial.image} alt={testimonial.name} className="w-12 h-12 rounded-full object-cover" />
+                )}
                 <div className="flex-1 min-w-0">
                   <p className="text-base font-semibold text-primary dark:text-white leading-tight">
                     {testimonial.name}

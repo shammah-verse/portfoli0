@@ -36,9 +36,9 @@ export const servicesData: ServiceDetail[] = [
       },
       {
         id: 'medion-hardware',
-        name: 'Medion Hardware',
+        name: 'Medion Stores',
         date: 'March 2026',
-        screenshot: '/assets/medion-hardware.png',
+        screenshot: '/assets/medion-stores.png',
         techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Spring Boot', 'PostgreSQL'],
         problemEncountered: 'Processing multi-vendor checkout sessions seamlessly without stalling during high traffic periods was challenging.',
         solution: 'Optimized the payment gateway integrations and offloaded inventory locks to a highly concurrent distributed cache, ensuring smooth and instant checkouts.'

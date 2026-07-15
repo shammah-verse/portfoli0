@@ -23,9 +23,9 @@ export const ContactSection = () => {
           className="space-y-8"
         >
           <div>
-            <span className="text-sm font-semibold uppercase tracking-[0.4em] text-secondary dark:text-white/60">
-              Contact
-            </span>
+              <span className="text-sm font-semibold uppercase tracking-[0.4em] text-secondary dark:text-white/60 block mb-4">
+                Let's Build Something Exceptional Together.
+              </span>
             <h2 className="mt-5 text-3xl font-heading text-primary dark:text-white sm:text-4xl">
               Let's design a premium experience together.
             </h2>

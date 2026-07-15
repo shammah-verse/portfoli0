@@ -1,9 +1,9 @@
 export const personalInfo = {
   name: 'Shammah Mathu',
   title: 'Backend Engineer',
-  headline: 'Building high-performance digital experiences that convert.',
+  headline: 'Building Software That Scales',
   subHeadline: 'Partnering with visionary brands to build elevated digital products.',
-  bio: `I build custom full-stack platforms engineered for scale, combining modern front-end technologies with robust Java (Spring Boot) backends to create systems that convert, perform, and grow with your business.`,
+  bio: `I develop modern, scalable software solutions with React and Java (Spring Boot), emphasizing clean architecture, performance, security, and long-term maintainability.`,
   skills: ['React', 'TypeScript', 'Tailwind CSS', 'UI/UX Design', 'Git/Github', 'Springboot', 'Java', 'Python'],
   resumeUrl: '/src/assets/MathuCV.pdf',
   stats: [

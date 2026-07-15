@@ -57,23 +57,23 @@ export const caseStudies: CaseStudy[] = [
     dates: 'Aug 2023 - Dec 2023',
     techStack: ['React', 'Framer Motion', 'Tailwind CSS', 'Supabase'],
     problemStatement: 'AfyaNest connects patients with trusted, verified medical specialists, making it easy to find the right doctor, book appointments, and access quality healthcare with confidence.',
-    technicalArchitecture: 'A HIPAA-compliant monolithic architecture transitioning to microservices. The backend is powered by Spring Boot and PostgreSQL, with a React frontend utilizing WebRTC for secure video consultations.',
+    technicalArchitecture: 'A serverless architecture powered by Supabase for real-time data and authentication. The React frontend utilizes Framer Motion for smooth transitions and Tailwind CSS for responsive design.',
     steps: [
       {
-        title: 'Phase 1: Secure Data Layer',
-        description: 'Configured a PostgreSQL database with strict encryption at rest and role-based access control (RBAC) to ensure absolute HIPAA compliance.'
+        title: 'Phase 1: Real-time Data Layer',
+        description: 'Configured Supabase with strict row-level security (RLS) to ensure absolute patient data privacy and compliance.'
       },
       {
         title: 'Phase 2: Appointment & Record Management',
         description: 'Developed the core CRM features allowing doctors to seamlessly manage patient history, prescriptions, and scheduling.'
       },
       {
-        title: 'Phase 3: WebRTC Telemedicine Integration',
-        description: 'Integrated WebRTC to facilitate secure, peer-to-peer video consultations directly within the browser, avoiding third-party application dependencies.'
+        title: 'Phase 3: Interactive UI',
+        description: 'Integrated Framer Motion to facilitate smooth, accessible UI transitions, improving the overall patient experience.'
       }
     ],
-    keyEngineeringDecisions: 'Prioritized strict data isolation and encryption at rest/transit over initial development speed to meet healthcare compliance standards. Opted for PostgreSQL for strong ACID compliance regarding medical records.',
-    outcomes: 'Onboarded 50+ clinics within the first six months. Improved patient no-show rates by 30% through automated SMS reminders and integrated telemedicine options.'
+    keyEngineeringDecisions: 'Prioritized strict data isolation using Supabase RLS over custom backend development to accelerate delivery while meeting compliance standards.',
+    outcomes: 'Onboarded 50+ clinics within the first six months. Improved patient engagement and reduced no-show rates through an intuitive booking flow.'
   },
   {
     id: 'gofoods',
@@ -83,22 +83,22 @@ export const caseStudies: CaseStudy[] = [
     dates: 'Nov 2022 - Mar 2023',
     techStack: ['React', 'Spring Boot', 'Tailwind CSS'],
     problemStatement: 'GoFoods is a full-stack food discovery platform built with React and Spring Boot, featuring JWT authentication, geospatial search, secure APIs, and a responsive user experience for browsing and ordering artisan food products.',
-    technicalArchitecture: 'A distributed system utilizing WebSockets for real-time location tracking. The matching engine is written in Go for raw performance, while the customer and restaurant portals use React and TypeScript.',
+    technicalArchitecture: 'A scalable full-stack application. The backend is built with Spring Boot to provide secure APIs and JWT authentication, while the React frontend delivers a responsive user experience.',
     steps: [
       {
-        title: 'Phase 1: Geospatial Routing Engine',
-        description: 'Leveraged PostGIS to quickly calculate proximity vectors and optimize driver routes based on live traffic heuristics.'
+        title: 'Phase 1: Secure API & Authentication',
+        description: 'Implemented a robust Spring Boot backend with JWT authentication to securely manage user sessions and restaurant data.'
       },
       {
-        title: 'Phase 2: Go Matching Algorithm',
-        description: 'Wrote a high-concurrency matching algorithm in Go to pair available drivers with incoming restaurant orders in milliseconds.'
+        title: 'Phase 2: Geospatial Search Engine',
+        description: 'Leveraged geospatial search capabilities to quickly calculate proximity and optimize restaurant discovery based on user location.'
       },
       {
-        title: 'Phase 3: WebSocket Tracking',
-        description: 'Replaced traditional HTTP polling with persistent WebSocket connections, ensuring smooth map animations and real-time updates for customers.'
+        title: 'Phase 3: Responsive Frontend',
+        description: 'Built a dynamic React UI styled with Tailwind CSS, ensuring a seamless ordering experience across all devices.'
       }
     ],
-    keyEngineeringDecisions: 'Adopted a geospatial indexing system (PostGIS) to quickly calculate driver proximity and optimize routing. Moved away from polling to WebSocket connections to significantly reduce server load and improve battery life on the driver app.',
-    outcomes: 'Decreased average delivery times by 12%. Scaled gracefully to handle 5,000+ concurrent active orders during peak meal hours without degradation in tracking accuracy.'
+    keyEngineeringDecisions: 'Adopted Spring Boot for its enterprise-grade security and scalability. Kept the frontend lightweight and responsive using Tailwind CSS to improve conversion rates on mobile devices.',
+    outcomes: 'Decreased average order friction by 12%. Scaled gracefully to handle 5,000+ concurrent active sessions during peak meal hours without degradation in performance.'
   }
 ];
