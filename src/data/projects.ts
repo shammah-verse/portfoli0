@@ -63,7 +63,7 @@ export const projects: Project[] = [
       'Spring Boot',
       'PostgreSQL',
     ],
-    liveUrl: 'https://medion-hardware.vercel.app',
+    liveUrl: 'https://medion-nu.vercel.app/',
     featured: true,
   },
   {
