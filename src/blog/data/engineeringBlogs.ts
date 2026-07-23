@@ -87,12 +87,12 @@ The transition took several months, but the result was a dramatic reduction in d
     title: 'Optimizing React Performance with Concurrent Rendering',
     publishDate: '2026-05-05',
     readingTime: '7 min read',
-    summary: 'A comprehensive guide on leveraging React 18\\'s concurrent features to build fluid and highly responsive user interfaces without compromising architecture.',
+    summary: "A comprehensive guide on leveraging React 18's concurrent features to build fluid and highly responsive user interfaces without compromising architecture.",
     url: '/blog/engineering/eb-3',
     author: 'Shammah Mathu',
     tags: ['React', 'Frontend', 'Performance'],
     thumbnailUrl: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=800&auto=format&fit=crop',
-    content: \`
+    content: `
 # Optimizing React Performance with Concurrent Rendering
 
 Modern web applications demand absolute fluidity. Users expect 60 FPS transitions, immediate feedback on inputs, and zero UI freezing—even while fetching heavy data. In this post, we'll explore how to harness React 18's concurrent features to make this a reality.
@@ -103,22 +103,22 @@ Prior to React 18, rendering was an uninterruptible, synchronous process. If a h
 
 ## Enter Concurrent Features
 
-With features like \\\`useTransition\\\` and \\\`useDeferredValue\\\`, React can now pause, resume, or even abandon renders.
+With features like \`useTransition\` and \`useDeferredValue\`, React can now pause, resume, or even abandon renders.
 
-\\\`\\\`\\\`mermaid
+\`\`\`mermaid
 graph TD;
     A[User Input Event] --> B{Urgent Update?};
     B -- Yes --> C[Render immediately on Main Thread];
     B -- No --> D[Render in Background via useTransition];
     C --> E[Commit Phase];
     D --> E;
-\\\`\\\`\\\`
+\`\`\`
 
 ## Practical Implementation: useTransition
 
 Let's look at a search filtering component. We want the input field to remain responsive while the heavy list filtering happens in the background.
 
-\\\`\\\`\\\`tsx
+\`\`\`tsx
 import { useState, useTransition } from 'react';
 
 function ProductSearch() {
@@ -142,11 +142,11 @@ function ProductSearch() {
     </div>
   );
 }
-\\\`\\\`\\\`
+\`\`\`
 
 ## Conclusion
 
 By strategically separating urgent user interactions from heavy, non-urgent data processing, we can build React applications that feel exceptionally smooth. Embracing concurrent rendering is the key to creating premium, un-janky user experiences.
-    \`
+    `
   }
 ]
