@@ -14,138 +14,129 @@ export interface EngineeringBlog {
 export const engineeringBlogsData: EngineeringBlog[] = [
   {
     id: 'eb-1',
-    title: 'Scaling WebSockets for Real-Time Financial Data',
+    title: 'Building a Real-Time Application with Spring Boot and WebSockets',
     publishDate: '2026-01-10',
-    readingTime: '8 min read',
-    summary: 'A deep dive into how I optimized a Node.js WebSocket server to handle 100k+ concurrent connections for a fintech dashboard using Redis Pub/Sub.',
+    readingTime: '5 min read',
+    summary: 'A look into how I built a real-time communication feature using Spring Boot, WebSockets, and STOMP messaging.',
     url: '/blog/engineering/eb-1',
     author: 'Shammah Mathu',
-    tags: ['Node.js', 'WebSockets', 'System Design'],
+    tags: ['Java', 'Spring Boot', 'WebSockets'],
     thumbnailUrl: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=800&auto=format&fit=crop',
     content: `
-# Scaling WebSockets for Real-Time Financial Data
+# Building a Real-Time Application with Spring Boot
 
-When building the real-time trading dashboard for our fintech client, the primary challenge wasn't rendering the data—it was delivering it to 100,000+ concurrent clients with sub-50ms latency.
+Adding real-time capabilities to web applications can drastically improve user experience. Recently, I implemented a real-time messaging feature using Spring Boot and WebSockets.
 
-## The Bottleneck
+## The Approach
 
-Our initial architecture used a single monolithic Node.js process managing all WebSocket connections via Socket.io. As we hit 10k connections, the event loop began to stutter. Node.js is single-threaded, and broadcasting large JSON payloads to an array of 10,000 socket instances sequentially blocked the thread.
+Instead of handling raw WebSockets, I decided to use **STOMP (Simple Text Oriented Messaging Protocol)** over WebSockets. STOMP provides a structured way to handle messaging, making it much easier to define endpoints and route messages.
 
-## The Solution: Redis Pub/Sub & Horizontal Scaling
+I configured a message broker in Spring Boot:
+- Clients connect to a specific endpoint (e.g., \`/ws\`).
+- They subscribe to a topic (e.g., \`/topic/updates\`).
+- The server pushes messages to that topic, and all subscribed clients receive them instantly.
 
-To resolve this, we implemented a horizontally scaled architecture:
-1. **Load Balancer**: AWS ALB with sticky sessions enabled to route traffic.
-2. **WebSocket Fleet**: An autoscaling group of lightweight Node.js instances (using \`ws\` instead of Socket.io for lower overhead).
-3. **Redis Pub/Sub**: A centralized Redis cluster. The core pricing engine publishes ticks to Redis channels (e.g., \`PRICE_BTC_USD\`).
-4. **Subscription Management**: Each Node.js worker subscribes to the Redis channels only when at least one connected client requests that data.
+## The Outcome
 
-## Results
-
-By offloading the broadcast fan-out to Redis and distributing connections across a fleet of 15 instances, we successfully simulated and then handled 120,000 concurrent connections. CPU utilization per instance dropped from 95% to 40%, and p99 latency stabilized at 12ms.
+The implementation worked perfectly for my use case, allowing seamless two-way communication between the client and the server. It was a great learning experience in handling real-time data flow in a Spring Boot environment.
     `
   },
   {
     id: 'eb-2',
-    title: 'Transitioning from Monolith to Microservices with Spring Boot',
+    title: 'My Journey Transitioning to Microservices',
     publishDate: '2026-03-22',
-    readingTime: '12 min read',
-    summary: 'The challenges and architectural decisions involved in breaking down a legacy Java monolith into domain-driven microservices using Spring Cloud.',
+    readingTime: '6 min read',
+    summary: 'Reflections on my ongoing journey learning to break down monolithic applications into microservices with Spring Cloud.',
     url: '/blog/engineering/eb-2',
     author: 'Shammah Mathu',
-    tags: ['Java', 'Spring Boot', 'Architecture'],
+    tags: ['Java', 'Spring Boot', 'Microservices'],
     thumbnailUrl: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=800&auto=format&fit=crop',
     content: `
-# Transitioning from Monolith to Microservices
+# My Journey Transitioning to Microservices
 
-Breaking apart a 5-year-old Spring Boot monolith is like untangling a massive bowl of spaghetti. Everything is connected, and pulling one string risks breaking the whole system. Here is how we tackled it.
+As a backend developer with about 2 years of experience, I've spent most of my time working with monolithic architectures. Recently, I took the leap into learning and implementing microservices.
 
-## Identifying Bounded Contexts
+## Taking the First Steps
 
-Using Domain-Driven Design (DDD), we mapped out the application domains. We discovered three primary contexts:
-- User Identity & Auth
-- Core Business Logic (Transactions)
-- Notifications & Reporting
+I started by taking a basic Spring Boot application and splitting out a distinct feature into its own service. To make them communicate, I began experimenting with the **Spring Cloud** ecosystem.
 
-## The Strangler Fig Pattern
+- I set up an **API Gateway** to route requests to the correct underlying service.
+- I used **Eureka** for service discovery, allowing services to find each other dynamically.
 
-Instead of a complete rewrite, we used the Strangler Fig pattern. We spun up a new Spring Boot microservice specifically for **Notifications**. We routed all notification requests from the API Gateway directly to the new service. 
+## Learning Curve
 
-We used **Spring Cloud Gateway** for routing and **Eureka** for service discovery. 
-
-## Data Consistency Challenges
-
-The hardest part was data. The monolith relied on massive SQL JOINs across domains. We implemented the **Saga Pattern** using RabbitMQ to handle distributed transactions and eventual consistency between the Transaction service and the Notification service.
+Transitioning to microservices introduces new challenges, especially around data consistency and network communication. I am still learning how to best handle distributed transactions and service failures, but the hands-on experience has been invaluable.
 
 ## Conclusion
 
-The transition took 8 months, but the result was a 40% reduction in deployment times and the ability for the team to scale independently.
+I am still actively learning the ropes of microservices architecture. It’s a complex but exciting field, and I look forward to continuing to build more resilient and scalable systems as I grow.
     `
   },
   {
     id: 'eb-3',
-    title: 'Advanced React Patterns: Compound Components',
+    title: 'Optimizing React Performance with Concurrent Rendering',
     publishDate: '2026-05-05',
-    readingTime: '6 min read',
-    summary: 'Exploring how compound components can drastically improve the flexibility and reusability of your UI component libraries.',
+    readingTime: '7 min read',
+    summary: "A comprehensive guide on leveraging React 18's concurrent features to build fluid and highly responsive user interfaces without compromising architecture.",
     url: '/blog/engineering/eb-3',
     author: 'Shammah Mathu',
-    tags: ['React', 'Frontend', 'Design Patterns'],
+    tags: ['React', 'Frontend', 'Performance'],
     thumbnailUrl: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=800&auto=format&fit=crop',
     content: `
-# Advanced React Patterns: Compound Components
+# Optimizing React Performance with Concurrent Rendering
 
-If you have ever built a complex UI component like a Select dropdown, Tabs, or an Accordion, you know the pain of passing dozens of props to a single component. 
+Modern web applications demand absolute fluidity. Users expect 60 FPS transitions, immediate feedback on inputs, and zero UI freezing—even while fetching heavy data. In this post, we'll explore how to harness React 18's concurrent features to make this a reality.
 
-\`\`\`jsx
-<Accordion 
-  items={items} 
-  onToggle={handleToggle} 
-  customIcon={<Icon />} 
-  expandMultiple={true} 
-/>
+## The Problem: Blocking Renders
+
+Prior to React 18, rendering was an uninterruptible, synchronous process. If a heavy component started rendering, the main thread was blocked until it finished.
+
+## Enter Concurrent Features
+
+With features like \`useTransition\` and \`useDeferredValue\`, React can now pause, resume, or even abandon renders.
+
+\`\`\`mermaid
+graph TD;
+    A[User Input Event] --> B{Urgent Update?};
+    B -- Yes --> C[Render immediately on Main Thread];
+    B -- No --> D[Render in Background via useTransition];
+    C --> E[Commit Phase];
+    D --> E;
 \`\`\`
 
-This pattern doesn't scale. Enter **Compound Components**.
+## Practical Implementation: useTransition
 
-## What are Compound Components?
+Let's look at a search filtering component. We want the input field to remain responsive while the heavy list filtering happens in the background.
 
-Compound components are a pattern where multiple components work together to form a cohesive UI, sharing implicit state behind the scenes. Think of \`<select>\` and \`<option>\` in HTML.
+\`\`\`tsx
+import { useState, useTransition } from 'react';
 
-## Implementation with Context
+function ProductSearch() {
+  const [isPending, startTransition] = useTransition();
+  const [searchQuery, setSearchQuery] = useState('');
+  
+  function handleChange(e) {
+    // Urgent update: Update input value immediately
+    setSearchQuery(e.target.value);
+    
+    // Non-urgent update: Filter the massive list in the background
+    startTransition(() => {
+      filterHeavyList(e.target.value);
+    });
+  }
 
-Using React Context, we can build an \`Accordion\` that is flexible:
-
-\`\`\`jsx
-const AccordionContext = createContext();
-
-export const Accordion = ({ children }) => {
-  const [activeItem, setActiveItem] = useState(null);
   return (
-    <AccordionContext.Provider value={{ activeItem, setActiveItem }}>
-      <div className="accordion">{children}</div>
-    </AccordionContext.Provider>
+    <div>
+      <input type="text" onChange={handleChange} value={searchQuery} />
+      {isPending ? <Spinner /> : <ProductList query={searchQuery} />}
+    </div>
   );
 }
-
-Accordion.Item = ({ value, children }) => {
-  // Use context here...
-}
 \`\`\`
 
-## The Result
+## Conclusion
 
-Now developers can use your component like this:
-
-\`\`\`jsx
-<Accordion>
-  <Accordion.Item value="item-1">
-    <Accordion.Header>Title 1</Accordion.Header>
-    <Accordion.Panel>Content 1</Accordion.Panel>
-  </Accordion.Item>
-</Accordion>
-\`\`\`
-
-It’s declarative, highly customizable, and completely eliminates "prop drilling"!
+By strategically separating urgent user interactions from heavy, non-urgent data processing, we can build React applications that feel exceptionally smooth. Embracing concurrent rendering is the key to creating premium, un-janky user experiences.
     `
   }
 ]
