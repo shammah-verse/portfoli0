@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { personalInfo } from '../../data/personalInfo'
 import profileImage from '../../assets/16.jpg'
 
-//const imageUrl = 'https://images.0'
+const cvPath = new URL('../../assets/cv/MathuCV.pdf', import.meta.url).href
 
 export const AboutSection = () => {
   return (
@@ -42,6 +42,13 @@ export const AboutSection = () => {
             </div>
           </div>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <a
+              href={cvPath}
+              download="MathuCV.pdf"
+              className="inline-flex items-center justify-center rounded-full border border-primary bg-primary px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-transparent hover:text-primary hover:-translate-y-1 hover:shadow-lg active:scale-95"
+            >
+              Download Resume
+            </a>
             <div className="text-sm text-secondary">
               <p className="dark:text-white/70">
                 <span className="font-semibold text-primary dark:text-white">Location:</span>{' '}
