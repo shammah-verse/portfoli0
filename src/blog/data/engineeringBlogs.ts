@@ -14,72 +14,62 @@ export interface EngineeringBlog {
 export const engineeringBlogsData: EngineeringBlog[] = [
   {
     id: 'eb-1',
-    title: 'Building High-Performance Real-Time Systems with Spring Boot and WebSockets',
+    title: 'Building a Real-Time Application with Spring Boot and WebSockets',
     publishDate: '2026-01-10',
-    readingTime: '8 min read',
-    summary: 'A deep dive into how I optimized a Spring Boot WebSocket server to handle massive concurrent connections for a fintech dashboard using Redis Pub/Sub.',
+    readingTime: '5 min read',
+    summary: 'A look into how I built a real-time communication feature using Spring Boot, WebSockets, and STOMP messaging.',
     url: '/blog/engineering/eb-1',
     author: 'Shammah Mathu',
-    tags: ['Java', 'Spring Boot', 'WebSockets', 'System Design'],
+    tags: ['Java', 'Spring Boot', 'WebSockets'],
     thumbnailUrl: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=800&auto=format&fit=crop',
     content: `
-# Building High-Performance Real-Time Systems
+# Building a Real-Time Application with Spring Boot
 
-When building a real-time trading dashboard for a fintech client, the primary challenge wasn't rendering the data—it was delivering it to thousands of concurrent clients with sub-50ms latency.
+Adding real-time capabilities to web applications can drastically improve user experience. Recently, I implemented a real-time messaging feature using Spring Boot and WebSockets.
 
-## The Bottleneck
+## The Approach
 
-Our initial architecture used a basic Spring Boot application managing WebSocket connections locally. As we scaled past a few thousand connections, memory overhead and garbage collection pauses began to stutter the event delivery. Broadcasting large JSON payloads sequentially blocked the worker threads.
+Instead of handling raw WebSockets, I decided to use **STOMP (Simple Text Oriented Messaging Protocol)** over WebSockets. STOMP provides a structured way to handle messaging, making it much easier to define endpoints and route messages.
 
-## The Solution: Redis Pub/Sub & Horizontal Scaling
+I configured a message broker in Spring Boot:
+- Clients connect to a specific endpoint (e.g., \`/ws\`).
+- They subscribe to a topic (e.g., \`/topic/updates\`).
+- The server pushes messages to that topic, and all subscribed clients receive them instantly.
 
-To resolve this, we implemented a horizontally scaled architecture powered by Spring WebFlux and Redis:
+## The Outcome
 
-1. **Load Balancer**: AWS ALB with sticky sessions enabled to route traffic.
-2. **WebSocket Fleet**: An autoscaling group of lightweight Spring Boot instances utilizing Project Reactor for non-blocking I/O.
-3. **Redis Pub/Sub**: A centralized Redis cluster. The core pricing engine publishes market ticks to Redis channels (e.g., \`PRICE_BTC_USD\`).
-4. **Subscription Management**: Each Spring Boot worker subscribes to the Redis channels dynamically only when at least one connected client requests that data.
-
-## Results
-
-By offloading the broadcast fan-out to Redis and distributing connections across a fleet of stateless instances, we successfully handled 120,000 concurrent connections. CPU utilization per instance dropped by 60%, and p99 latency stabilized at just 12ms.
+The implementation worked perfectly for my use case, allowing seamless two-way communication between the client and the server. It was a great learning experience in handling real-time data flow in a Spring Boot environment.
     `
   },
   {
     id: 'eb-2',
-    title: 'Transitioning from Monolith to Microservices with Spring Boot',
+    title: 'My Journey Transitioning to Microservices',
     publishDate: '2026-03-22',
-    readingTime: '12 min read',
-    summary: 'The challenges and architectural decisions involved in breaking down a tightly-coupled Java monolith into domain-driven microservices using Spring Cloud.',
+    readingTime: '6 min read',
+    summary: 'Reflections on my ongoing journey learning to break down monolithic applications into microservices with Spring Cloud.',
     url: '/blog/engineering/eb-2',
     author: 'Shammah Mathu',
-    tags: ['Java', 'Spring Boot', 'Architecture'],
+    tags: ['Java', 'Spring Boot', 'Microservices'],
     thumbnailUrl: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=800&auto=format&fit=crop',
     content: `
-# Transitioning from Monolith to Microservices
+# My Journey Transitioning to Microservices
 
-Breaking apart a tightly-coupled Spring Boot monolith is like untangling a massive bowl of spaghetti. Everything is connected, and pulling one string risks breaking the whole system. Over my past 2 years of building backend systems, this transition was one of the most rewarding challenges. Here is how we tackled it.
+As a backend developer with about 2 years of experience, I've spent most of my time working with monolithic architectures. Recently, I took the leap into learning and implementing microservices.
 
-## Identifying Bounded Contexts
+## Taking the First Steps
 
-Using Domain-Driven Design (DDD), we mapped out the application domains. We discovered three primary contexts:
-- User Identity & Auth
-- Core Business Logic (Transactions)
-- Notifications & Reporting
+I started by taking a basic Spring Boot application and splitting out a distinct feature into its own service. To make them communicate, I began experimenting with the **Spring Cloud** ecosystem.
 
-## The Strangler Fig Pattern
+- I set up an **API Gateway** to route requests to the correct underlying service.
+- I used **Eureka** for service discovery, allowing services to find each other dynamically.
 
-Instead of a complete rewrite, we used the Strangler Fig pattern. We spun up a new Spring Boot microservice specifically for **Notifications**. We routed all notification requests from the API Gateway directly to the new service. 
+## Learning Curve
 
-We used **Spring Cloud Gateway** for routing and **Eureka** for service discovery. 
-
-## Data Consistency Challenges
-
-The hardest part was data. The monolith relied on massive SQL JOINs across domains. We implemented the **Saga Pattern** using RabbitMQ to handle distributed transactions and eventual consistency between the Transaction service and the Notification service.
+Transitioning to microservices introduces new challenges, especially around data consistency and network communication. I am still learning how to best handle distributed transactions and service failures, but the hands-on experience has been invaluable.
 
 ## Conclusion
 
-The transition took several months, but the result was a dramatic reduction in deployment times and the ability for the team to scale independently.
+I am still actively learning the ropes of microservices architecture. It’s a complex but exciting field, and I look forward to continuing to build more resilient and scalable systems as I grow.
     `
   },
   {
