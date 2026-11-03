@@ -5,7 +5,7 @@ export const personalInfo = {
   subHeadline: 'Partnering with visionary brands to build elevated digital products.',
   bio: `I develop modern, scalable software solutions with React and Java (Spring Boot), emphasizing clean architecture, performance, security, and long-term maintainability.`,
   skills: ['React', 'TypeScript', 'Tailwind CSS', 'UI/UX Design', 'Git/Github', 'Springboot', 'Java', 'Python'],
-  resumeUrl: '/src/assets/MathuCV.pdf',
+  resumeUrl: '/src/assets/cv/Shammah_Mathu_Resume_.pdf',
   stats: [
     { label: 'Projects Delivered', value: '20+' },
     { label: 'Years Experience', value: '2+' },
@@ -26,4 +26,3 @@ export const personalInfo = {
     { label: 'GitHub', url: 'https://github.com/Not-A-Phony' },
   ],
 }
-
